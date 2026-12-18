@@ -1,0 +1,263 @@
+{
+  "_note": "Seed data for the Sanity `client` documents. order = display priority (1 shows first). tier: A = national brand, B = major AP/Telangana chain, C = regional/local. logo: null until Sisdial supplies an approved file; the site shows a typographic tile meanwhile. kind: 'dealer' means Sisdial served local dealers, not the manufacturer, so the label must say 'dealers'. Logos downloaded 18 Dec 2026 from companieslogo.com (national brands) and the brands' own websites. display='text': show the name as a styled text tile (user's decision, 18 Dec 2026); switch to 'logo' when a file is added. Update 18 Dec 2026: Sisdial supplied 11 logo files, which replace the downloaded ones for Wonderla, South India Shopping Mall, RS Brothers and KLM. display='hidden': not shown on the site (user's decision, 18 Dec 2026: no logo, leave out).",
+  "clients": [
+    {
+      "order": 1,
+      "tier": "A",
+      "name": "Honda Dealers",
+      "kind": "dealer",
+      "sector": "Two-wheelers",
+      "logo": "client-logos/honda.svg",
+      "display": "logo"
+    },
+    {
+      "order": 2,
+      "tier": "A",
+      "name": "Hero Dealers",
+      "kind": "dealer",
+      "sector": "Two-wheelers",
+      "logo": "client-logos/hero.svg",
+      "display": "logo"
+    },
+    {
+      "order": 3,
+      "tier": "A",
+      "name": "Bajaj Dealers",
+      "kind": "dealer",
+      "sector": "Two-wheelers",
+      "logo": "client-logos/bajaj.png",
+      "display": "logo"
+    },
+    {
+      "order": 4,
+      "tier": "A",
+      "name": "TVS Dealers",
+      "kind": "dealer",
+      "sector": "Two-wheelers",
+      "logo": "client-logos/tvs.svg",
+      "display": "logo"
+    },
+    {
+      "order": 5,
+      "tier": "A",
+      "name": "Suzuki Dealers",
+      "kind": "dealer",
+      "sector": "Two-wheelers / Cars",
+      "logo": "client-logos/suzuki.svg",
+      "display": "logo"
+    },
+    {
+      "order": 6,
+      "tier": "A",
+      "name": "Hyundai Dealers",
+      "kind": "dealer",
+      "sector": "Cars",
+      "logo": "client-logos/hyundai.svg",
+      "display": "logo"
+    },
+    {
+      "order": 7,
+      "tier": "A",
+      "name": "Mahindra Dealers",
+      "kind": "dealer",
+      "sector": "Cars & tractors",
+      "logo": "client-logos/mahindra.svg",
+      "check": "Written 'Mahendra' in the list; assumed Mahindra.",
+      "display": "logo"
+    },
+    {
+      "order": 8,
+      "tier": "A",
+      "name": "Wonderla Amusement Park",
+      "kind": "brand",
+      "sector": "Entertainment",
+      "logo": "client-logos/wonderla.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 9,
+      "tier": "B",
+      "name": "South India Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/south-india-shopping-mall.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 10,
+      "tier": "B",
+      "name": "CMR Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/cmr.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 11,
+      "tier": "B",
+      "name": "CMR Family Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": null,
+      "display": "hidden"
+    },
+    {
+      "order": 12,
+      "tier": "B",
+      "name": "Chandana Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/chandana.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 13,
+      "tier": "B",
+      "name": "RS Brothers",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/rs-brothers.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 14,
+      "tier": "B",
+      "name": "KLM Fashion Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/klm-fashion-mall.png",
+      "check": "",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 15,
+      "tier": "B",
+      "name": "Value Zone Hyper Mart",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/value-zone.png",
+      "check": "",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 16,
+      "tier": "B",
+      "name": "Tenali Double Horse Group",
+      "kind": "brand",
+      "sector": "Food (FMCG)",
+      "logo": "client-logos/tenali-double-horse.png",
+      "check": "",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 17,
+      "tier": "C",
+      "name": "Swathi Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/swathi.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 18,
+      "tier": "C",
+      "name": "Valli Silks",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/valli-silks.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 19,
+      "tier": "C",
+      "name": "Kisan Fashion Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/kisan-fashion-mall.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 20,
+      "tier": "C",
+      "name": "Dress Circle Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/dress-circle.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 21,
+      "tier": "C",
+      "name": "GV Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/gv-mall.png",
+      "check": "",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 22,
+      "tier": "C",
+      "name": "Subham Grand Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/subham-grand.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 23,
+      "tier": "C",
+      "name": "Sri Vaibhavam Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/sri-vaibhavam.png",
+      "check": "",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 24,
+      "tier": "C",
+      "name": "Subhapradam Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": "client-logos/subhapradam.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    },
+    {
+      "order": 25,
+      "tier": "C",
+      "name": "Allakas Shopping Mall",
+      "kind": "brand",
+      "sector": "Retail",
+      "logo": null,
+      "check": "Written 'Allakas'; confirm spelling.",
+      "display": "hidden"
+    },
+    {
+      "order": 26,
+      "tier": "C",
+      "name": "Raaga Mayuri Builders",
+      "kind": "brand",
+      "sector": "Real estate",
+      "logo": "client-logos/raaga-mayuri-builders.png",
+      "display": "logo",
+      "source": "Supplied by Sisdial, 18 Dec 2026"
+    }
+  ]
+}
