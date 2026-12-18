@@ -1,14 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withMotion } from "@/lib/motion";
 import type { Content } from "@/content/types";
 import { skyline } from "@/lib/scene/skyline";
 import { makeTruck, screenAds } from "@/lib/scene/truck";
 import { reducedMotion } from "@/lib/scene/util";
 import { whenNear } from "@/lib/scene/when-near";
 
-gsap.registerPlugin(ScrollTrigger);
 
 const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -16,7 +14,7 @@ export function DayToNight({ content }: { content: Content }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const sec = ref.current!;
-    return whenNear(sec, () => {
+    return whenNear(sec, () => withMotion(({ gsap, ScrollTrigger }) => {
     const q = (s: string) => sec.querySelector<HTMLElement>(s)!;
     const reduce = reducedMotion();
     const city = q("#d2nCity");
@@ -59,7 +57,7 @@ export function DayToNight({ content }: { content: Content }) {
     const st = ScrollTrigger.create({ trigger: sec, start: "top top", end: "bottom bottom", scrub: true, onUpdate: s => render(s.progress) });
     render(0);
     return () => { st.kill(); truck.destroy(); };
-    }, "200px");
+    }), "200px");
   }, [content.clients]);
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { motionNow, withMotion } from "@/lib/motion";
 import type { Content, Package } from "@/content/types";
 import { inr } from "@/lib/format";
 import { reducedMotion } from "@/lib/scene/util";
@@ -30,23 +30,26 @@ export function Packages({ content, headingLevel = 2 }: { content: Content; head
   const [idx, setIdx] = useState(start);
   const [shown, setShown] = useState(start);
   const ref = useRef<HTMLElement>(null);
-  const busy = useRef<gsap.core.Timeline | null>(null);
+  const busy = useRef<{ progress(n: number): unknown } | null>(null);
   const logos = content.clients.filter(c => c.onScreens).slice(0, 9);
   const [tile, setTile] = useState(0);
 
   useEffect(() => {
-    gsap.set("#pkWord", { xPercent: -50, yPercent: -50 });
-    gsap.set("#bigscreen", { rotationY: innerWidth < 900 ? -8 : -16, rotationX: 6, transformPerspective: 1400 });
-    if (reducedMotion()) return;
-    const t = setInterval(() => setTile(n => (n + 1) % 10), 650);
-    return () => clearInterval(t);
+    const t = reducedMotion() ? null : setInterval(() => setTile(n => (n + 1) % 10), 650);
+    const stop = withMotion(({ gsap }) => {
+      gsap.set("#pkWord", { xPercent: -50, yPercent: -50 });
+      gsap.set("#bigscreen", { rotationY: innerWidth < 900 ? -8 : -16, rotationX: 6, transformPerspective: 1400 });
+    });
+    return () => { if (t) clearInterval(t); stop(); };
   }, []);
 
   const go = useCallback((n: number, dir = 1) => {
     n = (n + pk.length) % pk.length;
     if (n === idx) return;
     setIdx(n);
-    if (reducedMotion()) { setShown(n); return; }
+    const m = motionNow();
+    if (reducedMotion() || !m) { setShown(n); return; }
+    const { gsap } = m;
     busy.current?.progress(1);
     const sec = ref.current!;
     const parts = sec.querySelectorAll(".info > *, .price > *");

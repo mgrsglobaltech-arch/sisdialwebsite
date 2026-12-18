@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { withMotion } from "@/lib/motion";
 import type { Content } from "@/content/types";
 import { inr, plural } from "@/lib/format";
 import { onCity, selectCity } from "@/lib/city-event";
@@ -13,10 +13,10 @@ import { Split } from "@/components/Split";
 function useTween(target: number) {
   const [v, setV] = useState(target);
   const o = useRef({ v: target });
-  useEffect(() => {
+  useEffect(() => withMotion(({ gsap }) => {
     const t = gsap.to(o.current, { v: target, duration: reducedMotion() ? 0 : 0.7, ease: "power2.out", onUpdate: () => setV(o.current.v) });
     return () => { t.kill(); };
-  }, [target]);
+  }), [target]);
   return v;
 }
 

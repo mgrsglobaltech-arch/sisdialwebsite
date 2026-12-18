@@ -1,5 +1,5 @@
 /* Truck drawing and LED-screen ad rotation. Ported from the approved demo (demo/src/app.js). Client-side only. */
-import { gsap } from "gsap";
+import { loadMotion, motionNow } from "@/lib/motion";
 import { esc } from "./util";
 
 export type ScreenAd =
@@ -19,7 +19,7 @@ const SOLO: ScreenAd = { kind: "text", cls: "s-sale solo", small: "Only your ad"
 
 function slideHTML(a: ScreenAd, tag: string) {
   return a.kind === "logo"
-    ? `<div class="slide s-logo${a.dark ? " dark" : ""}" style="background:${esc(a.background)}"><span class="tag">${tag}</span><img src="${esc(a.src)}" alt="${esc(a.name)}" decoding="async"><p>Client campaign · ${esc(a.label)}</p></div>`
+    ? `<div class="slide s-logo${a.dark ? " dark" : ""}" style="background:${esc(a.background)}"><span class="tag">${tag}</span><img src="${esc(a.src)}" alt="${esc(a.name)}" decoding="async" fetchpriority="low"><p>Client campaign · ${esc(a.label)}</p></div>`
     : `<div class="slide ${a.cls}"><span class="tag">${tag}</span><small>${a.small}</small><strong>${a.strong}</strong><p>${a.p}</p></div>`;
 }
 
@@ -38,7 +38,7 @@ function wheel(cx: number, p: string) {
 }
 function rivets(y: number) { let h = ""; for (let x = 30; x < 600; x += 28) h += `<circle cx="${x}" cy="${y}" r="1.8" fill="#6B7380"/>`; return h; }
 
-/** Hidden slides stay at a tiny opacity (not 0) so browsers paint them once, up front. */
+/** Hidden slides stay at a tiny opacity (not 0) so browsers paint them once, up front; Chrome counts later reveals from 0 as new LCP entries. */
 const HIDDEN = "0.001";
 
 /** Full truck markup, safe to render on the server (no DOM access). */
@@ -104,6 +104,7 @@ export function truckHTML(p: string, ads: ScreenAd[], { lights = true, on = true
 }
 
 export function makeTruck(host: HTMLElement, ads: ScreenAd[], { lights = true, on = true, banner = false, reduce = false } = {}): TruckApi {
+  loadMotion().catch(() => {});
   // Adopt server-rendered markup when present; otherwise draw it now.
   const adopted = !!host.querySelector(".truck");
   if (!adopted) host.insertAdjacentHTML("beforeend", truckHTML("t" + (++tid), ads, { lights, on, banner }));
@@ -116,7 +117,8 @@ export function makeTruck(host: HTMLElement, ads: ScreenAd[], { lights = true, o
     slides.forEach(s => (s.style.opacity = HIDDEN));
     const s = slides[n]; s.style.opacity = "1"; shown = n;
     el.style.setProperty("--glow", all[n].glow);
-    if (!reduce) gsap.fromTo(s, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.out" });
+    const m = motionNow();
+    if (!reduce && m) m.gsap.fromTo(s, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.out" });
   }
   const next = () => { i = (i + 1) % ads.length; show(i); };
   if (on) i = 0;

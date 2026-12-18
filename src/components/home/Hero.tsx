@@ -1,14 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withMotion } from "@/lib/motion";
 import type { Content } from "@/content/types";
 import { bokeh, lamps, skyline, trails } from "@/lib/scene/skyline";
 import { makeTruck, screenAds, truckHTML } from "@/lib/scene/truck";
 import { finePointer, reducedMotion } from "@/lib/scene/util";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function Hero({ content }: { content: Content }) {
   const ref = useRef<HTMLElement>(null);
@@ -22,33 +19,33 @@ export function Hero({ content }: { content: Content }) {
     q("#lamps .track").innerHTML = lamps(innerWidth);
     q("#trails").innerHTML = trails(3);
     const truck = makeTruck(q("#heroTruck"), screenAds(content.clients), { reduce });
-    const ctx = gsap.context(() => {
-      gsap.set(".bigword", { xPercent: -50, yPercent: -50 });
-      gsap.set("#heroTruck", { xPercent: -50 });
-      if (reduce) return;
-      // Scroll tweens first, so they record the resting position rather than the intro start.
-      const st = { trigger: sec, start: "top top", end: "bottom top", scrub: true };
-      gsap.to(".bigword", { x: () => -innerWidth * 0.25, ease: "none", scrollTrigger: st });
-      gsap.to("#heroTruck", { x: () => innerWidth * 0.35, ease: "none", scrollTrigger: st });
-      gsap.to(".hero-copy", { y: -80, opacity: 0.2, ease: "none", scrollTrigger: st });
-      gsap.timeline()
-        .from(".bigword", { scale: 1.15, duration: 1.6, ease: "power3.out" })
-        .from("#heroTruck", { x: () => -innerWidth * 1.1, duration: 2.2, ease: "power3.out" }, 0)
-        .from(".skyline", { y: 60, opacity: 0, duration: 1.4, ease: "power3.out" }, 0)
-        .from(".hero-stats .stat", { y: 20, opacity: 0, stagger: 0.08, duration: 0.6 }, 0.8);
-    }, sec);
-    let move: ((e: PointerEvent) => void) | null = null;
-    if (!reduce && finePointer()) {
-      const layers = ([[".stars", 6], ["#skyline .gb", 10], ["#skyline .gf", 18], ["#bokeh", 28], ["#lamps", 22]] as const)
-        .map(([s, k]) => [sec.querySelector(s), k] as const).filter(([e]) => e)
-        .map(([e, k]) => [gsap.quickTo(e, "x", { duration: 1.2, ease: "power3.out" }), gsap.quickTo(e, "y", { duration: 1.2, ease: "power3.out" }), k] as const);
-      move = e => {
-        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-        layers.forEach(([qx, qy, k]) => { qx(-x * k); qy(-y * k * 0.5); });
-      };
-      sec.addEventListener("pointermove", move);
-    }
-    return () => { ctx.revert(); truck.destroy(); if (move) sec.removeEventListener("pointermove", move); };
+    // Motion loads after first paint. The truck waits off-screen (CSS) and drives in; text is already in place.
+    const stop = withMotion(({ gsap }) => {
+      const ctx = gsap.context(() => {
+        gsap.set(".bigword", { xPercent: -50, yPercent: -50 });
+        gsap.set("#heroTruck", { xPercent: -50, x: 0 });
+        if (reduce) return;
+        // Scroll tweens first, so they record the resting position rather than the intro start.
+        const st = { trigger: sec, start: "top top", end: "bottom top", scrub: true };
+        gsap.to(".bigword", { x: () => -innerWidth * 0.25, ease: "none", scrollTrigger: st });
+        gsap.to("#heroTruck", { x: () => innerWidth * 0.35, ease: "none", scrollTrigger: st });
+        gsap.to(".hero-copy", { y: -80, opacity: 0.2, ease: "none", scrollTrigger: st });
+        gsap.from("#heroTruck", { x: () => -innerWidth * 1.1, duration: 2.2, ease: "power3.out" });
+      }, sec);
+      let move: ((e: PointerEvent) => void) | null = null;
+      if (!reduce && finePointer()) {
+        const layers = ([[".stars", 6], ["#skyline .gb", 10], ["#skyline .gf", 18], ["#bokeh", 28], ["#lamps", 22]] as const)
+          .map(([s, k]) => [sec.querySelector(s), k] as const).filter(([e]) => e)
+          .map(([e, k]) => [gsap.quickTo(e, "x", { duration: 1.2, ease: "power3.out" }), gsap.quickTo(e, "y", { duration: 1.2, ease: "power3.out" }), k] as const);
+        move = e => {
+          const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+          layers.forEach(([qx, qy, k]) => { qx(-x * k); qy(-y * k * 0.5); });
+        };
+        sec.addEventListener("pointermove", move);
+      }
+      return () => { ctx.revert(); if (move) sec.removeEventListener("pointermove", move); };
+    });
+    return () => { stop(); truck.destroy(); };
   }, [content.clients]);
 
   return (

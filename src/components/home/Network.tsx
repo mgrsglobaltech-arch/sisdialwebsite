@@ -1,7 +1,6 @@
 "use client";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withMotion } from "@/lib/motion";
 import type { Content } from "@/content/types";
 import { plural } from "@/lib/format";
 import { onCity, selectCity } from "@/lib/city-event";
@@ -9,7 +8,6 @@ import { reducedMotion } from "@/lib/scene/util";
 import { Ph } from "@/components/Sprite";
 import { Split } from "@/components/Split";
 
-gsap.registerPlugin(ScrollTrigger);
 
 /** Simple equirectangular projection of AP & Telangana onto a 600 × 600 box. */
 const proj = (lat: number, lng: number) => [40 + (lng - 76.8) * 65, 560 - (lat - 12.6) * 72.2] as const;
@@ -25,11 +23,13 @@ export function Network({ content, headingLevel = 2 }: { content: Content; headi
   useEffect(() => onCity(({ slug }) => setSel(slug)), []);
   useEffect(() => {
     if (reducedMotion()) return;
+    return withMotion(({ gsap }) => {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<SVGPathElement>(".link").forEach(l => gsap.to(l, { strokeDashoffset: -100, duration: 6, repeat: -1, ease: "none" }));
       gsap.from(".pin", { scale: 0, transformOrigin: "center", stagger: 0.15, duration: 0.8, ease: "back.out(2)", scrollTrigger: { trigger: svg.current, start: "top 75%" } });
     }, svg);
     return () => ctx.revert();
+    });
   }, []);
   const H = headingLevel === 1 ? "h1" : "h2";
   return (

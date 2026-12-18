@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { withMotion } from "@/lib/motion";
 import type { Content } from "@/content/types";
 import { inr, plural } from "@/lib/format";
 import { TONES, walkerHTML } from "@/lib/scene/walker";
@@ -59,10 +59,10 @@ export function BackpackCalculator({ content }: { content: Content }) {
   const total = devices * day * price;
   const [shown, setShown] = useState(total);
   const o = useRef({ v: total });
-  useEffect(() => {
+  useEffect(() => withMotion(({ gsap }) => {
     const tw = gsap.to(o.current, { v: total, duration: reducedMotion() ? 0 : 0.5, ease: "power2.out", onUpdate: () => setShown(o.current.v) });
     return () => { tw.kill(); };
-  }, [total]);
+  }), [total]);
   const query = new URLSearchParams({ topic: "Backpack billboards", message: `${tiers[t].name}: ${plural(devices, "device")} × ${plural(day, "day")}, estimate ${inr(total)} + GST.` }).toString();
   return (
     <div className="bp-calc panel rv">
