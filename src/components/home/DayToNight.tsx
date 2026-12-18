@@ -1,0 +1,83 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { Content } from "@/content/types";
+import { skyline } from "@/lib/scene/skyline";
+import { makeTruck, screenAds } from "@/lib/scene/truck";
+import { reducedMotion } from "@/lib/scene/util";
+import { whenNear } from "@/lib/scene/when-near";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+export function DayToNight({ content }: { content: Content }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const sec = ref.current!;
+    return whenNear(sec, () => {
+    const q = (s: string) => sec.querySelector<HTMLElement>(s)!;
+    const reduce = reducedMotion();
+    const city = q("#d2nCity");
+    city.innerHTML = skyline(19);
+    const truck = makeTruck(q("#d2nTruck"), screenAds(content.clients), { lights: false, on: false, banner: true, reduce });
+    truck.el.classList.add("parked");
+    const ban = truck.el.querySelector<HTMLElement>(".banner")!; ban.style.opacity = "1";
+    const steps = [...sec.querySelectorAll<HTMLElement>(".step")], bars = [...sec.querySelectorAll<HTMLElement>(".progress b")];
+    const nightSky = q(".sky.night"), sun = q(".sun"), moon = q(".moon"), ground = q(".ground"), clock = q("#clock");
+    const lerp = (a: string, b: string, t: number) => gsap.utils.interpolate(a, b, t);
+    let cur = -1, night: boolean | null = null;
+    function render(p: number) {
+      const n = ss(0.3, 0.55, p);
+      nightSky.style.opacity = String(n);
+      sun.style.transform = `translateY(${ss(0, 0.5, p) * 70}vh)`;
+      sun.style.opacity = String(1 - ss(0.3, 0.48, p));
+      moon.style.transform = `translateY(${-ss(0.38, 0.7, p) * 92}vh)`;
+      city.style.setProperty("--bb", lerp("#BCC6CC", "#151B25", n));
+      city.style.setProperty("--bf", lerp("#A3AEB6", "#0E1219", n));
+      city.style.setProperty("--wo", String(ss(0.38, 0.6, p) * 0.85));
+      ground.style.background = lerp("#8E959C", "#22262C", n);
+      ban.style.opacity = String(1 - ss(0.38, 0.44, p));
+      const h = p < 0.44 ? 9 + (p / 0.44) * 9 : 18 + ((p - 0.44) / 0.56) * 4, hh = Math.floor(h), mm = Math.floor(((h - hh) * 60) / 5) * 5;
+      clock.textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      const isNight = p >= 0.44;
+      if (isNight !== night) {
+        night = isNight; sec.classList.toggle("is-night", isNight);
+        truck.el.classList.toggle("lights", isNight);
+        if (isNight) { truck.el.classList.add("on"); truck.start(); } else truck.off();
+      }
+      if (isNight) truck.setMode(p > 0.72 ? "solo" : "multi");
+      const idx = p < 0.4 ? 0 : p < 0.72 ? 1 : 2;
+      if (idx !== cur) {
+        if (cur >= 0) gsap.to(steps[cur], { opacity: 0, y: -24, duration: 0.4 });
+        gsap.fromTo(steps[idx], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" });
+        cur = idx;
+      }
+      bars.forEach((b, i) => (b.style.transform = `scaleX(${Math.min(1, Math.max(0, (p - i / 3) * 3))})`));
+    }
+    const st = ScrollTrigger.create({ trigger: sec, start: "top top", end: "bottom bottom", scrub: true, onUpdate: s => render(s.progress) });
+    render(0);
+    return () => { st.kill(); truck.destroy(); };
+    }, "200px");
+  }, [content.clients]);
+
+  return (
+    <section className="d2n" id="how" aria-label="How a Sisdial vehicle works through the day" ref={ref}>
+      <div className="stage">
+        <div className="sky day" /><div className="sky night" />
+        <div className="sun" /><div className="moon" />
+        <div className="d2n-city" id="d2nCity" aria-hidden="true" />
+        <div className="ground" />
+        <div className="steps">
+          <div className="step"><p className="eyebrow">09:00 · Daytime</p><h2>Static Banner, all day.</h2><p>One client&rsquo;s printed banner rides the vehicle&rsquo;s routes from morning to evening. Booked for 25 days.</p></div>
+          <div className="step"><p className="eyebrow">18:00 · Screen on</p><h2>Multi-Ads light up the evening.</h2><p>Up to 10 brands share the LED screen. Each 30-second ad plays 60 times a night.</p></div>
+          <div className="step"><p className="eyebrow">Any evening</p><h2>Or go <em>Dedicated.</em></h2><p>Only your ad on the screen, for as many days as you need.</p></div>
+        </div>
+        <div className="clock" aria-hidden="true"><small>Vehicle time</small><span id="clock">09:00</span></div>
+        <div className="truck-holder" id="d2nTruck" aria-hidden="true" />
+        <div className="progress" aria-hidden="true"><i><b /></i><i><b /></i><i><b /></i></div>
+      </div>
+    </section>
+  );
+}

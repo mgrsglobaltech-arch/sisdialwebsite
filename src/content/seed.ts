@@ -1,0 +1,185 @@
+import type { Client, Content } from "./types";
+
+/**
+ * Seed content: everything agreed in BRIEF.md and content/DECISIONS.md (18 Dec 2026).
+ * The site uses this until a Sanity project is connected; `npm run seed:sanity` copies it into Sanity.
+ */
+
+type ClientSeed = [name: string, kind: Client["kind"], sector: string, file: string, w: number, h: number, screen?: [bg: string, glow: string, dark?: boolean]];
+
+const CLIENTS: ClientSeed[] = [
+  ["Honda Dealers", "dealer", "Two-wheelers", "honda.svg", 1783, 385],
+  ["Hero Dealers", "dealer", "Two-wheelers", "hero.svg", 1543, 510],
+  ["Bajaj Dealers", "dealer", "Two-wheelers", "bajaj.png", 1066, 1350],
+  ["TVS Dealers", "dealer", "Two-wheelers", "tvs.svg", 1539, 278],
+  ["Suzuki Dealers", "dealer", "Two-wheelers and cars", "suzuki.svg", 1550, 297],
+  ["Hyundai Dealers", "dealer", "Cars", "hyundai.svg", 1507, 208],
+  ["Mahindra Dealers", "dealer", "Cars and tractors", "mahindra.svg", 1539, 226],
+  ["Wonderla Amusement Park", "brand", "Amusement park", "wonderla.png", 700, 239, ["radial-gradient(circle at 50% 40%,#2B2BC4,#10107A)", "#FFD400", true]],
+  ["South India Shopping Mall", "brand", "Shopping mall", "south-india-shopping-mall.png", 556, 425, ["#fff", "#2E7BD6"]],
+  ["CMR Shopping Mall", "brand", "Shopping mall", "cmr.png", 556, 258, ["#fff", "#8F5CFF"]],
+  ["Chandana Shopping Mall", "brand", "Shopping mall", "chandana.png", 566, 566, ["#fff", "#7A2BD6"]],
+  ["RS Brothers", "brand", "Shopping mall", "rs-brothers.png", 600, 159, ["#ED1B24", "#ED1B24", true]],
+  ["KLM Fashion Mall", "brand", "Fashion mall", "klm-fashion-mall.png", 235, 109, ["#050505", "#FF2D9B", true]],
+  ["Value Zone Hyper Mart", "brand", "Hyper mart", "value-zone.png", 700, 336, ["#fff", "#E30613"]],
+  ["Tenali Double Horse Group", "brand", "Food products", "tenali-double-horse.png", 438, 231, ["#fff", "#FF7A1A"]],
+  ["Swathi Shopping Mall", "brand", "Shopping mall", "swathi.png", 362, 341, ["#fff", "#C02D9C"]],
+  ["Valli Silks", "brand", "Silk sarees", "valli-silks.png", 333, 247],
+  ["Kisan Fashion Mall", "brand", "Fashion mall", "kisan-fashion-mall.png", 700, 232, ["#fff", "#E83E6C"]],
+  ["Dress Circle Shopping Mall", "brand", "Shopping mall", "dress-circle.png", 370, 207, ["#fff", "#B01F8E"]],
+  ["GV Mall", "brand", "Shopping mall", "gv-mall.png", 700, 170],
+  ["Subham Grand Shopping Mall", "brand", "Shopping mall", "subham-grand.png", 442, 179, ["#fff", "#E0168A"]],
+  ["Sri Vaibhavam Shopping Mall", "brand", "Shopping mall", "sri-vaibhavam.png", 459, 293, ["#fff", "#F2A33A"]],
+  ["Subhapradam Shopping Mall", "brand", "Shopping mall", "subhapradam.png", 180, 188],
+  ["Raaga Mayuri Builders", "brand", "Real estate", "raaga-mayuri-builders.png", 216, 121],
+];
+
+export const seed: Content = {
+  settings: {
+    stats: { vehicles: 5, cities: 4, arriving: 15, arrivingLabel: "vehicles arriving in January" },
+    phone: { display: "+91 799 5333 291", tel: "+917995333291" },
+    emails: { sales: "sales@sisdial.com", support: "support@sisdial.com" },
+    whatsapp: { display: "+91 99893 89470", number: "919989389470" },
+    offices: [
+      { label: "Head Office", city: "Tirupati", address: "Hathiramji Colony", pincode: "517501", state: "Andhra Pradesh", phones: ["+91 79953 33281", "+91 79953 33282"], lat: 13.620913, lng: 79.419578 },
+      { label: "Corporate Office", city: "Hyderabad", address: "Saraswathi Plaza, Srinagar Colony Main Road", pincode: "500073", state: "Telangana", phones: ["+91 79953 33291", "+91 79953 33292"], lat: 17.420368, lng: 78.443569 },
+      { label: "Registered Office", city: "Kadapa", address: "1/1167 Yerramukka Palli", pincode: "516004", state: "Andhra Pradesh", phones: ["+91 79953 33283", "+91 79953 33284"], lat: 14.45772, lng: 78.817328 },
+    ],
+    social: {
+      facebook: "https://www.facebook.com/sisdialprivatelimited",
+      instagram: "https://www.instagram.com/sisdialprivatelimited",
+      youtube: "https://www.youtube.com/@sisdial",
+    },
+    apps: [
+      { key: "sisdial", name: "Sisdial", audience: "For advertisers and influencers. Book vehicles on the map, upload ads, get daily proof, and earn through referrals.", android: null, ios: null },
+      { key: "franchise", name: "Sisdial Franchise", audience: "For vehicle owners. Availability, city prices, offers, bookings, earnings and payouts.", android: null, ios: null },
+      { key: "driver", name: "Sisdial Driver", audience: "For drivers. Go on duty, share live location, load approved ads and record proof videos.", android: null, ios: null },
+    ],
+    gstNote: "Prices vary by city and exclude 18% GST.",
+    walletNote: "Plans changed? Cancelled bookings go to your wallet, valid 3 months on any ad, in any city.",
+    networkNote: "15 more vehicles join the network by end of January 2027. New cities are added to the map as they go live.",
+    visionStatement: null,
+    influencerCommissionPct: null,
+  },
+
+  cities: [
+    { slug: "visakhapatnam", name: "Visakhapatnam", state: "Andhra Pradesh", tier: 2, lat: 17.6868, lng: 83.2185, vehicles: 2, live: true,
+      routes: [{ name: "Route 1 · Jagadamba", areas: "Jagadamba Jn · Dwaraka Nagar · RTC Complex" }, { name: "Route 2 · RK Beach", areas: "RK Beach · Siripuram · MVP Colony" }] },
+    { slug: "tirupati", name: "Tirupati", state: "Andhra Pradesh", tier: 2, lat: 13.6288, lng: 79.4192, vehicles: 1, live: true, routes: [{ name: "Route 1", areas: null }] },
+    { slug: "kodad", name: "Kodad", state: "Telangana", tier: 2, lat: 16.9978, lng: 79.9653, vehicles: 1, live: true, routes: [{ name: "Route 1", areas: "Suryapet district" }] },
+    { slug: "hyderabad", name: "Hyderabad", state: "Telangana", tier: 1, lat: 17.385, lng: 78.4867, vehicles: 1, live: true, routes: [{ name: "Route 1", areas: null }] },
+    { slug: "vijayawada", name: "Vijayawada", state: "Andhra Pradesh", tier: 1, lat: 16.5062, lng: 80.648, vehicles: 0, live: false, routes: [] },
+    { slug: "kadapa", name: "Kadapa", state: "Andhra Pradesh", tier: 2, lat: 14.4673, lng: 78.8242, vehicles: 0, live: false, routes: [] },
+    { slug: "warangal", name: "Warangal", state: "Telangana", tier: 2, lat: 17.9689, lng: 79.5941, vehicles: 0, live: false, routes: [] },
+    { slug: "nellore", name: "Nellore", state: "Andhra Pradesh", tier: 2, lat: 14.4426, lng: 79.9865, vehicles: 0, live: false, routes: [] },
+    { slug: "guntur", name: "Guntur", state: "Andhra Pradesh", tier: 2, lat: 16.3067, lng: 80.4365, vehicles: 0, live: false, routes: [] },
+    { slug: "rajahmundry", name: "Rajahmundry", state: "Andhra Pradesh", tier: 2, lat: 17.0005, lng: 81.804, vehicles: 0, live: false, routes: [] },
+    { slug: "kurnool", name: "Kurnool", state: "Andhra Pradesh", tier: 2, lat: 15.8281, lng: 78.0373, vehicles: 0, live: false, routes: [] },
+  ],
+
+  packages: [
+    { key: "static", order: 1, name: "Static Banner", word: "DAYTIME", slot: "Daytime · printed banner",
+      description: "One client's banner on the vehicle, on its routes all day.", durations: ["25 days only"],
+      pricing: { kind: "fixed", amount: null, label: "for 25 days" }, extras: null, accent: "#F2C14E", background: "#16120A" },
+    { key: "multi", order: 2, name: "Multi-Ads", word: "SHARED", slot: "Evening · LED screen",
+      description: "Up to 10 brands share the screen. Each 30-second ad plays 60 times a day.", durations: ["15 days", "25 days"],
+      pricing: { kind: "perDay", amount: 1000, examples: [{ days: 15, total: 15000 }, { days: 25, total: 25000 }] },
+      extras: "Free ad video on 25 days", accent: "#99C353", background: "#0E1409" },
+    { key: "dedicated", order: 3, name: "Dedicated", word: "SOLO", slot: "Evening · LED screen",
+      description: "Only your ad on the screen, all evening. City prices may vary; local offers shown in the app.", durations: ["Any number of days"],
+      pricing: { kind: "perDay", amount: 10000, examples: [] }, extras: null, accent: "#FF6FA3", background: "#16080F" },
+    { key: "classifieds", order: 4, name: "Classifieds", word: "CLASSIFIEDS", slot: "Evening · shared rotation",
+      description: "Bike or car for sale, to-let, rentals, plots and ventures. Plays in the shared rotation.", durations: ["5 + 1 days", "6th day free"],
+      pricing: { kind: "fixed", amount: null, label: "for 5 + 1 days" }, extras: "6th day free", accent: "#3FC1C9", background: "#05141A" },
+  ],
+
+  backpack: {
+    pricePerDevicePerDay: 2000,
+    tiers: [
+      { name: "Tier 1", cities: "Hyderabad, Vijayawada", minimum: 10 },
+      { name: "Tier 2", cities: "Other cities", minimum: 6 },
+    ],
+  },
+
+  franchiseModels: [
+    { code: "FOFO", fullName: "Franchise owned, franchise operated", highlight: false, order: 1,
+      rows: [{ label: "Who sets prices", value: "You, above Sisdial's city floor price" }, { label: "Revenue share", value: "70% of the business Sisdial brings" }, { label: "Payouts", value: "Weekly" }, { label: "Driver and vehicle", value: "Franchisee" }] },
+    { code: "FOCO", fullName: "Franchise owned, company operated", highlight: true, order: 2,
+      rows: [{ label: "Who sets prices", value: "Sisdial" }, { label: "Revenue share", value: "Monthly payout" }, { label: "Payouts", value: "Monthly" }, { label: "Driver and vehicle", value: "Franchisee" }] },
+    { code: "FICO", fullName: "Franchise invested, company operated", highlight: false, order: 3,
+      rows: [{ label: "Investment", value: "Franchisee" }, { label: "Operation", value: "Sisdial" }, { label: "Revenue share", value: null }, { label: "Payouts", value: null }] },
+  ],
+
+  franchisePartners: [],
+
+  clients: CLIENTS.map(([name, kind, sector, file, width, height, screen], i) => ({
+    name, kind, sector, order: i + 1, link: null,
+    logo: { src: `/clients/${file}`, width, height, alt: name },
+    onScreens: !!screen,
+    screenBackground: screen?.[0] ?? "#fff",
+    glow: screen?.[1] ?? "#99C353",
+    darkScreen: !!screen?.[2],
+  })),
+
+  services: [
+    { name: "RCS SMS", description: "Rich messages with images, buttons and real-time replies." },
+    { name: "Voice calls", description: "Outbound and inbound calling for campaigns, alerts and support." },
+    { name: "WhatsApp marketing", description: "Personal, real-time updates, offers and support on WhatsApp." },
+    { name: "Database solutions", description: "Data storage, integration and clean-up, kept accurate and secure." },
+    { name: "3D street marketing", description: "Immersive visuals that turn public spaces into brand moments." },
+    { name: "Backpack billboards", description: "3D hologram backpacks worn by promoters in crowded places." },
+  ],
+
+  gallery: [
+    { kind: "image", src: null, caption: "Campaign photo", city: null },
+    { kind: "image", src: null, caption: "Campaign photo", city: null },
+    { kind: "video", src: null, caption: "Campaign video", city: null },
+    { kind: "image", src: null, caption: "Campaign photo", city: null },
+  ],
+
+  faqs: [
+    { question: "How much does vehicle advertising cost in Hyderabad and Andhra Pradesh?", answer: "Multi-Ads on our LED vehicles start at ₹1,000 per vehicle per day (15 or 25 days). A dedicated screen starts at ₹10,000 per vehicle per day. Prices exclude 18% GST and can vary by city." },
+    { question: "Which cities do Sisdial ad vehicles cover?", answer: "Today we run in Visakhapatnam, Tirupati, Kodad and Hyderabad. Vijayawada, Kadapa, Warangal, Nellore, Guntur, Rajahmundry and Kurnool are coming next." },
+    { question: "How do I know my ad actually ran?", answer: "Every day you get a video of your ad on the vehicle, stamped with the date, time and GPS location, in the Sisdial app and on WhatsApp." },
+    { question: "What is hologram backpack advertising?", answer: "A promoter walks through crowded areas wearing a 2 × 2 ft transparent case with a 3D hologram fan that shows your logo or offer floating in the air. It costs ₹2,000 per device per day." },
+    { question: "Can I own a Sisdial vehicle as a franchise?", answer: "Yes. We offer three models: FOFO (franchise owned, franchise operated), FOCO (franchise owned, company operated) and FICO (franchise invested, company operated)." },
+    { question: "What happens if I cancel or a vehicle breaks down?", answer: "There are no cash refunds. Cancelled amounts go to your Sisdial wallet, valid for 3 months on any ad in any city. If a vehicle breaks down, that day is not counted: you pick a replacement day or take a wallet credit." },
+  ],
+
+  legal: [
+    {
+      slug: "privacy", title: "Privacy policy", updated: "18 December 2026",
+      intro: "This policy explains what personal information Sisdial Private Limited (\"Sisdial\", \"we\") collects through sisdial.com and the Sisdial apps, and how we use it. Draft for Sisdial to review before launch.",
+      sections: [
+        { heading: "What we collect", body: ["Details you give us: your name, phone number, email, city, business name and the message you send through our forms.", "Booking details: the city, vehicles, package, dates and ad files you choose.", "For franchise partners and influencers: the details needed to pay you, such as PAN and bank account (collected in the app, not on this website).", "Basic usage data from your browser, such as pages visited, through Google Analytics."] },
+        { heading: "How we use it", body: ["To reply to you, prepare quotes and run the campaigns you book.", "To send daily proof-of-play videos and campaign reports.", "To process payments, wallet credits and partner payouts.", "To improve the website and our services."] },
+        { heading: "Who we share it with", body: ["Our drivers and franchise partners, only as needed to run your campaign.", "Service providers who help us run the business, such as payment (Razorpay), email delivery and hosting. They may use your data only to provide their service to us.", "Authorities, when the law requires it.", "We do not sell your personal information."] },
+        { heading: "How long we keep it", body: ["We keep your information while you are a customer or partner and for as long as the law requires for tax and accounting records."] },
+        { heading: "Your choices", body: ["You can ask us to see, correct or delete your information by writing to support@sisdial.com.", "You can turn off analytics cookies in your browser settings."] },
+        { heading: "Contact", body: ["Sisdial Private Limited, 1/1167 Yerramukka Palli, Kadapa, Andhra Pradesh 516004. Email support@sisdial.com."] },
+      ],
+    },
+    {
+      slug: "terms", title: "Terms and conditions", updated: "18 December 2026",
+      intro: "These terms apply when you book advertising with Sisdial Private Limited through sisdial.com, the Sisdial apps or our team. Draft for Sisdial to review before launch.",
+      sections: [
+        { heading: "Bookings", body: ["A booking is confirmed when payment is received, from your payment method or your Sisdial wallet.", "Prices shown exclude 18% GST and can vary by city. The price on your confirmation is the price you pay."] },
+        { heading: "Your ads", body: ["You are responsible for the content of your ad and must hold the rights to every logo, image, video and claim in it.", "We may refuse or remove ads that are unlawful, misleading, offensive or against local rules, and will tell you why.", "Ads must follow the screen sizes and formats shown in the app. We can design your ad for you on request."] },
+        { heading: "Running your campaign", body: ["Vehicles follow the routes and areas listed for them. Exact paths can change with traffic, police instructions or road conditions.", "Multi-Ads plays each 30-second ad 60 times a day in a shared rotation of up to 10 brands. Dedicated shows only your ad.", "We send a daily proof-of-play video stamped with date, time, GPS location and vehicle ID."] },
+        { heading: "Breakdowns and cancellations", body: ["If a vehicle breaks down, that day is not counted. You choose a replacement day or a wallet credit.", "Cancellations are handled as set out in our refund policy."] },
+        { heading: "Liability", body: ["Our liability for any booking is limited to the amount you paid for it."] },
+        { heading: "Law", body: ["These terms are governed by the laws of India. Courts in Kadapa, Andhra Pradesh have jurisdiction."] },
+      ],
+    },
+    {
+      slug: "refund-policy", title: "Refund policy", updated: "18 December 2026",
+      intro: "How cancellations, breakdowns and wallet credits work at Sisdial. Draft for Sisdial to review before launch.",
+      sections: [
+        { heading: "No cash refunds", body: ["Payments for bookings are not refunded to your bank or card.", "If you cancel, the unused amount goes to your Sisdial wallet."] },
+        { heading: "Wallet credit", body: ["Wallet credit is valid for 3 months from the date it is added.", "You can use it for any ad, in any city, on any package."] },
+        { heading: "Vehicle breakdowns", body: ["If a vehicle cannot run on a booked day, that day is not counted.", "You choose a replacement day or take a wallet credit for that day."] },
+        { heading: "Questions", body: ["Write to support@sisdial.com or call +91 799 5333 291."] },
+      ],
+    },
+  ],
+};

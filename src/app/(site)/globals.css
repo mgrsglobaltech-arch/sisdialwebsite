@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "./site.css" layer(components);
+
+@theme {
+  --color-green: #99c353;
+  --color-green-dark: #4a7a1e;
+  --color-grey: #666666;
+  --color-ink: #14161a;
+  --color-night: #0a0c0f;
+  --color-paper: #f6f5f0;
+  --color-card: #ffffff;
+  --color-line: #e2dfd4;
+  --color-muted: #5b5f66;
+  --color-muted-dark: #a9adb4;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mark: var(--font-arvo), Georgia, serif;
+}

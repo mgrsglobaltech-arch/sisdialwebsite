@@ -19,3 +19,12 @@
   Chandana, Swathi, Dress Circle, Subham Grand, GV Mall, Raaga Mayuri Builders). With the 7 vehicle-dealer logos,
   24 clients are shown, all as logos. CMR Family Mall and Allakas are left off the site (client's decision: no logo).
   Client logos also run as live ads on the truck LED screens, the Multi-Ads grid and the hologram backpacks.
+
+- **Hosting (18 Dec 2026):** the site is hosted on **Vercel**, as the brief planned (the client's choice). The
+  domain sisdial.com stays registered at GoDaddy. At go-live only the website records (`@` A record and `www`
+  CNAME) change to Vercel's values. Do **not** move the nameservers or touch the MX records: GoDaddy email on
+  sisdial.com and the other site on the same GoDaddy hosting account must keep working. Enable DKIM in GoDaddy so
+  form emails are delivered.
+- **Build stack, from the approved demo:** headings use **Fraunces** (the brief said Space Grotesk), and the
+  animation uses **GSAP + ScrollTrigger + Lenis** (the brief said Framer Motion). The client approved the demo
+  with these, so the production site keeps them. Body text stays Inter and the wordmark stays Arvo 700.
