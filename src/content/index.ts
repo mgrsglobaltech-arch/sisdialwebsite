@@ -8,9 +8,9 @@ export type { Content } from "./types";
 export const CONTENT_TAG = "content";
 
 const QUERY = `{
-  "settings": *[_type == "siteSettings"][0]{ stats, phone, emails, whatsapp, offices, social, apps, gstNote, walletNote, networkNote, visionStatement, influencerCommissionPct },
+  "settings": *[_type == "siteSettings"][0]{ stats, phone, emails, whatsapp, offices, social, apps, gstNote, walletNote, networkNote, visionStatement, eveningHours },
   "cities": *[_type == "city"] | order(live desc, order asc){ "slug": slug.current, name, state, tier, lat, lng, vehicles, routes, live },
-  "packages": *[_type == "package"] | order(order asc){ key, name, word, slot, description, durations, pricingKind, amount, fixedLabel, examples, extras, accent, background, order },
+  "packages": *[_type == "package"] | order(order asc){ key, name, word, slot, description, durations, pricingKind, amount, fixedLabel, examples, extras, note, accent, background, order },
   "backpack": *[_type == "siteSettings"][0].backpack,
   "franchiseModels": *[_type == "franchiseModel"] | order(order asc){ code, fullName, rows, highlight, order },
   "franchisePartners": *[_type == "franchisePartner"] | order(name asc){ name, city, model,
@@ -25,7 +25,7 @@ const QUERY = `{
 }`;
 
 type Raw = Omit<Content, "packages"> & {
-  packages: (Omit<Package, "pricing"> & { pricingKind: "perDay" | "fixed"; amount: number | null; fixedLabel: string | null; examples: { days: number; total: number }[] | null })[];
+  packages: (Omit<Package, "pricing"> & { pricingKind: "perDay" | "fixed"; amount: number | null; fixedLabel: string | null; examples: { days: number; total: number | null }[] | null })[];
 };
 
 const pick = <T,>(value: T | null | undefined, fallback: T): T =>
@@ -42,7 +42,7 @@ async function fromSanity(): Promise<Content> {
     settings: { ...seed.settings, ...(raw.settings ?? {}) },
     cities: pick(raw.cities, seed.cities),
     packages: pick(packages, seed.packages),
-    backpack: pick(raw.backpack, seed.backpack),
+    backpack: { ...seed.backpack, ...(raw.backpack ?? {}) },
     franchiseModels: pick(raw.franchiseModels, seed.franchiseModels),
     franchisePartners: raw.franchisePartners ?? [],
     clients: pick(raw.clients as Client[], seed.clients),

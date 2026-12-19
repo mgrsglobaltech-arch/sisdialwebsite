@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sisdial: your ad, on the move. LED vehicle and hologram backpack advertising in Andhra Pradesh & Telangana.";
+export const alt = "Sisdial: your ad, on the move. LED hologram vehicle and 3D hologram backpack advertising in Andhra Pradesh & Telangana.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,7 +15,7 @@ export default function OgImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 104, lineHeight: 1, fontWeight: 700, display: "flex", gap: 24 }}><span>Your ad,</span><span style={{ color: "#99C353", fontStyle: "italic" }}>on the move.</span></div>
-          <div style={{ fontSize: 34, color: "#C9CCD1", marginTop: 28, fontFamily: "sans-serif" }}>LED vehicle & hologram backpack advertising · Andhra Pradesh & Telangana</div>
+          <div style={{ fontSize: 34, color: "#C9CCD1", marginTop: 28, fontFamily: "sans-serif" }}>LED hologram vehicles & 3D hologram backpacks · Andhra Pradesh & Telangana</div>
         </div>
         <div style={{ display: "flex", gap: 16, fontFamily: "sans-serif", fontSize: 28 }}>
           <span style={{ background: "#99C353", color: "#14161A", padding: "10px 22px", borderRadius: 999, fontWeight: 700 }}>From ₹1,000 per vehicle per day</span>

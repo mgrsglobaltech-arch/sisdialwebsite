@@ -25,7 +25,7 @@ export function organizationLd(c: Content) {
         areaServed: c.cities.filter(x => x.live).map(x => ({ "@type": "City", name: x.name })),
       })),
       {
-        "@type": "Service", serviceType: "Mobile LED vehicle advertising", provider: { "@id": org },
+        "@type": "Service", serviceType: "Mobile LED hologram vehicle advertising", provider: { "@id": org },
         areaServed: c.cities.map(x => ({ "@type": "City", name: x.name })),
         offers: c.packages.filter(p => p.pricing.amount != null).map(p => ({
           "@type": "Offer", name: p.name, priceCurrency: "INR", price: p.pricing.amount,

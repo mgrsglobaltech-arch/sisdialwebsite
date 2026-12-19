@@ -68,9 +68,9 @@ export function DayToNight({ content }: { content: Content }) {
         <div className="d2n-city" id="d2nCity" aria-hidden="true" />
         <div className="ground" />
         <div className="steps">
-          <div className="step"><p className="eyebrow">09:00 · Daytime</p><h2>Static Banner, all day.</h2><p>One client&rsquo;s printed banner rides the vehicle&rsquo;s routes from morning to evening. Booked for 25 days.</p></div>
-          <div className="step"><p className="eyebrow">18:00 · Screen on</p><h2>Multi-Ads light up the evening.</h2><p>Up to 10 brands share the LED screen. Each 30-second ad plays 60 times a night.</p></div>
-          <div className="step"><p className="eyebrow">Any evening</p><h2>Or go <em>Dedicated.</em></h2><p>Only your ad on the screen, for as many days as you need.</p></div>
+          <div className="step"><p className="eyebrow">09:00 · Daytime</p><h2>Static Banner, all day.</h2><p>One client&rsquo;s printed banner rides the vehicle&rsquo;s routes through the day. Booked for 25 days.</p></div>
+          <div className="step"><p className="eyebrow">5 PM · LED hologram on</p><h2>Multi-Ads light up the evening.</h2><p>The banner comes off and the LED hologram runs until 10 PM (4:30 to 9:30 PM in Tier 3 and 4 cities). Up to 10 brands share it; each 30-second ad plays 60 times an evening.</p></div>
+          <div className="step"><p className="eyebrow">Any evening</p><h2>Or go <em>Dedicated.</em></h2><p>Only your ad on the LED hologram, for a run of days or a single day for a birthday, anniversary or promotion.</p></div>
         </div>
         <div className="clock" aria-hidden="true"><small>Vehicle time</small><span id="clock">09:00</span></div>
         <div className="truck-holder" id="d2nTruck" aria-hidden="true" />

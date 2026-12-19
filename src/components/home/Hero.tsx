@@ -58,9 +58,9 @@ export function Hero({ content }: { content: Content }) {
       <div className="haze" aria-hidden="true" />
       <div className="bigword" aria-hidden="true">ON THE MOVE</div>
       <div className="hero-copy wrap">
-        <span className="badge"><i></i>LED vehicle &amp; hologram backpack advertising · Andhra Pradesh &amp; Telangana</span>
+        <span className="badge"><i></i>LED hologram vehicles &amp; 3D hologram backpacks · Andhra Pradesh &amp; Telangana</span>
         <h1><span className="line"><span>Your ad,</span></span> <span className="line"><span><em>on the move.</em></span></span></h1>
-        <p className="lede">Book LED screen ad vehicles by city and zone. Pick your dates, pay online, and get daily GPS video proof that your ad ran.</p>
+        <p className="lede">Book LED hologram ad vehicles by city and zone. Pick your dates, pay online, and get daily GPS video proof that your ad ran.</p>
         <div className="ctas">
           <Link href="#estimate" className="btn btn-green">Plan a campaign <span className="arr">→</span></Link>
           <Link href="/franchise" className="btn btn-ghost">Own a vehicle franchise</Link>

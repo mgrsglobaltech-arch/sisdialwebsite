@@ -5,7 +5,7 @@ import { ContactSection } from "@/components/home/Contact";
 
 export const metadata: Metadata = {
   title: "Contact Sisdial",
-  description: "Call +91 799 5333 291, WhatsApp or email sales@sisdial.com to book LED vehicle or hologram backpack advertising. Offices in Tirupati, Hyderabad and Kadapa.",
+  description: "Call +91 799 5333 291, WhatsApp or email sales@sisdial.com to book LED hologram vehicle or 3D hologram backpack advertising. Offices in Tirupati, Hyderabad and Kadapa.",
   alternates: { canonical: "/contact" },
 };
 

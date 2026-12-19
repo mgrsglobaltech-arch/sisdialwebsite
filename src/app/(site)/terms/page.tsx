@@ -5,7 +5,7 @@ import { Legal } from "@/components/Legal";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions",
-  description: "The terms for booking LED vehicle and hologram backpack advertising with Sisdial.",
+  description: "The terms for booking LED hologram vehicle and 3D hologram backpack advertising with Sisdial.",
   alternates: { canonical: "/terms" },
 };
 

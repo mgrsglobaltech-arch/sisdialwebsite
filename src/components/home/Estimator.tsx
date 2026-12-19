@@ -26,14 +26,17 @@ export function Estimator({ content }: { content: Content }) {
   const cities = content.cities.filter(c => c.live && c.vehicles > 0);
   const multi = content.packages.find(p => p.key === "multi");
   const perDay = multi?.pricing.amount ?? 1000;
-  const days = multi?.pricing.kind === "perDay" && multi.pricing.examples.length ? multi.pricing.examples.map(e => e.days) : [15, 25];
+  const packs = multi?.pricing.kind === "perDay" && multi.pricing.examples.length ? multi.pricing.examples : [{ days: 15, total: null }, { days: 25, total: null }];
+  const days = packs.map(e => e.days);
   const [ci, setCi] = useState(0);
   const [v, setV] = useState(Math.min(2, cities[0]?.vehicles ?? 1));
   const [all, setAll] = useState(false);
-  const [d, setD] = useState(days[0]);
+  const [d, setD] = useState(days.includes(15) ? 15 : days[0]);
   const c = cities[ci];
   const vehicles = all ? c.vehicles : Math.min(v, c.vehicles);
-  const total = vehicles * d * perDay;
+  // Package prices win when Sisdial has set them; otherwise estimate at the daily rate (packages cost less).
+  const pack = packs.find(e => e.days === d)?.total ?? null;
+  const total = vehicles * (pack ?? d * perDay);
   const shown = useTween(total);
   const sum = `${plural(vehicles, "vehicle")} × ${d} days`;
   // Sample dates start tomorrow; worked out in the browser so the prerendered page never goes stale.
@@ -43,14 +46,13 @@ export function Estimator({ content }: { content: Content }) {
     return () => cancelAnimationFrame(id);
   }, []);
   const end = start && new Date(start.getFullYear(), start.getMonth(), start.getDate() + d - 1);
-  const free = days[days.length - 1];
 
   useEffect(() => onCity(({ slug }) => {
     const i = cities.findIndex(x => x.slug === slug);
     if (i >= 0) setCi(i);
   }), [cities]);
 
-  const query = new URLSearchParams({ topic: "Vehicle ads", message: `Multi-Ads in ${c.name}: ${sum}, estimate ${inr(total)} + GST.` }).toString();
+  const query = new URLSearchParams({ topic: "Vehicle ads", message: `Multi-Ads in ${c.name}: ${sum} package. Please confirm the package price.` }).toString();
 
   return (
     <section className="light est" id="estimate">
@@ -79,7 +81,7 @@ export function Estimator({ content }: { content: Content }) {
               <div>
                 <div className="sum">{sum}</div>
                 <div className="amt" aria-live="polite">{inr(shown)}</div>
-                <div className="gift">{d === free ? "+ a complimentary ad video from Sisdial" : `Choose ${free} days for a free ad video`}</div>
+                <div className="gift">{pack == null ? `At the ${inr(perDay)} daily rate. The ${d}-day package costs less; we confirm your price.` : `${d}-day package price`}</div>
               </div>
               <Link href={`/contact?${query}`} className="btn btn-ink">Request this campaign <span className="arr">→</span></Link>
             </div>

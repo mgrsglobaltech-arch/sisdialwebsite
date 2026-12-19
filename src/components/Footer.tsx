@@ -87,7 +87,7 @@ export function Footer({ content }: { content: Content }) {
           </div>
           <div className="rv">
             <small>Hologram backpack advertising in</small>
-            <nav aria-label="Backpack advertising cities">{["Hyderabad", "Visakhapatnam", "Vijayawada", "Tirupati"].map(c => <Link key={c} href="/#backpacks" className="chip holo-chip"><i aria-hidden="true" />{c}</Link>)}</nav>
+            <nav aria-label="Backpack advertising cities">{["Hyderabad", "Visakhapatnam", "Vijayawada", "Tirupati", "Nellore", "Ongole", "Kakinada", "Any city on request"].map(c => <Link key={c} href="/#backpacks" className="chip holo-chip"><i aria-hidden="true" />{c}</Link>)}</nav>
           </div>
           <div className="rv">
             <small>Sisdial</small>

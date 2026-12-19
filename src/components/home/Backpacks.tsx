@@ -97,7 +97,7 @@ export function BackpackCalculator({ content }: { content: Content }) {
         <div><div className="sum">{plural(devices, "device")} × {plural(day, "day")} × {inr(price)}</div><div className="amt">{inr(shown)}</div></div>
         <Link href={`/contact?${query}`} className="btn btn-ink">Request backpacks <span className="arr">→</span></Link>
       </div>
-      <p className="fine">{inr(price)} per device per day + 18% GST. Above the minimum, any number of devices.</p>
+      <p className="fine">{inr(price)} per device per day + 18% GST. Above the minimum, any number of devices. Book at least {content.backpack.leadDays} days before your campaign; available in {content.backpack.onRequest} on request.</p>
     </div>
   );
 }

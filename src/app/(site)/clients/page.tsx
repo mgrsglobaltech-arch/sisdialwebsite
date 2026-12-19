@@ -4,7 +4,7 @@ import { PageHero, Band } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Our Clients",
-  description: "Shopping malls, fashion brands, two-wheeler and car dealers, builders and Wonderla have advertised on Sisdial LED vehicles across Andhra Pradesh and Telangana.",
+  description: "Shopping malls, fashion brands, two-wheeler and car dealers, builders and Wonderla have advertised on Sisdial LED hologram vehicles across Andhra Pradesh and Telangana.",
   alternates: { canonical: "/clients" },
 };
 

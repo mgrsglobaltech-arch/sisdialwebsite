@@ -11,7 +11,7 @@ import { Split } from "@/components/Split";
 
 export const metadata: Metadata = {
   title: "Vehicle Advertising Packages & Prices",
-  description: "LED vehicle ad packages: Multi-Ads from ₹1,000 per vehicle per day, Dedicated from ₹10,000, Static Banner and Classifieds. Hologram backpacks at ₹2,000 per device per day.",
+  description: "LED hologram vehicle ads: Multi-Ads from ₹1,000 per vehicle per day, with cheaper 10, 15 and 25-day packages. Dedicated, Static Banner, Classifieds and 3D hologram backpacks.",
   alternates: { canonical: "/packages" },
 };
 
@@ -22,23 +22,23 @@ export default async function PackagesPage() {
     <>
       <PageHero eyebrow="Packages & prices" crumbs={[{ name: "Packages", path: "/packages" }]}
         title={<>Simple prices, <em>by the day.</em></>}
-        lede={`Book a printed banner for the day, a share of the evening LED screen, the whole screen, or a classified. ${settings.gstNote}`} />
+        lede={`Book a printed banner for the day, a share of the evening LED hologram, the whole evening to yourself, or a classified. ${settings.gstNote}`} />
       <Packages content={content} />
       <Band>
         <p className="eyebrow rv">All packages at a glance</p>
         <Split>Compare <em>side by side.</em></Split>
         <div className="rv" style={{ overflowX: "auto", marginTop: 34 }}>
           <table className="cmp">
-            <thead><tr><th scope="col">Package</th><th scope="col">When</th><th scope="col">Duration</th><th scope="col">Price</th><th scope="col">Extras</th></tr></thead>
+            <thead><tr><th scope="col">Package</th><th scope="col">When</th><th scope="col">Duration</th><th scope="col">Price</th><th scope="col">Notes</th></tr></thead>
             <tbody>
               {packages.map(p => (
                 <tr key={p.key}>
                   <th scope="row">{p.name}</th><td>{p.slot}</td><td>{p.durations.join(", ")}</td>
                   <td>{p.pricing.amount == null ? <Ph>PRICE</Ph> : p.pricing.kind === "perDay" ? `From ${inr(p.pricing.amount)} per vehicle per day` : `${inr(p.pricing.amount)} ${p.pricing.label}`}</td>
-                  <td>{p.extras ?? "-"}</td>
+                  <td>{[p.note, p.extras].filter(Boolean).join(" ") || "-"}</td>
                 </tr>
               ))}
-              <tr><th scope="row">Backpack billboards</th><td>Day or evening, on foot</td><td>Any number of days</td><td>{inr(backpack.pricePerDevicePerDay)} per device per day</td><td>{backpack.tiers.map(t => `${t.name} minimum ${t.minimum}`).join(" · ")}</td></tr>
+              <tr><th scope="row">Backpack billboards</th><td>Day or evening, on foot</td><td>Any number of days · book {backpack.leadDays} days ahead</td><td>{inr(backpack.pricePerDevicePerDay)} per device per day</td><td>{backpack.tiers.map(t => `${t.name} minimum ${t.minimum}`).join(" · ")}</td></tr>
             </tbody>
           </table>
         </div>

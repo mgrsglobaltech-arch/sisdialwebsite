@@ -12,13 +12,14 @@ import { Split } from "@/components/Split";
 function Price({ p }: { p: Package }) {
   const amt = p.pricing.amount == null ? <Ph>PRICE</Ph> : inr(p.pricing.amount);
   const unit = p.pricing.kind === "perDay" ? "per vehicle, per day" : p.pricing.label;
-  const from = p.pricing.kind === "perDay" ? "From" : "Fixed price";
+  const from = p.pricing.kind === "perDay" ? (p.pricing.examples.length ? "Daily rate" : "From") : "Fixed price";
   return (
     <>
       <div className="from">{from}</div>
       <div className="amt">{amt}</div>
       <div className="unit">{unit}</div>
-      <ul>{p.pricing.kind === "perDay" && p.pricing.examples.map(e => <li key={e.days}>{e.days} days · <b>{inr(e.total)}</b></li>)}</ul>
+      <ul>{p.pricing.kind === "perDay" && p.pricing.examples.map(e => <li key={e.days}>{e.days} days · <b>{e.total == null ? <Ph>PRICE</Ph> : inr(e.total)}</b></li>)}</ul>
+      {p.note && <p className="pnote">{p.note}</p>}
       {p.extras && <span className="gift">+ {p.extras}</span>}
     </>
   );
@@ -82,6 +83,7 @@ export function Packages({ content, headingLevel = 2 }: { content: Content; head
           <div className="num">0{shown + 1} / 0{pk.length}</div>
           <h3>{p.name}</h3>
           <span className="slot">{p.slot}</span>
+          {p.slot.startsWith("Evening") && <p className="hours">{content.settings.eveningHours.map(h => `${h.hours} in ${h.tiers}`).join(" · ")}</p>}
           <p>{p.description}</p>
           <div className="chips">{p.durations.map(c => <span key={c}>{c}</span>)}</div>
         </div>

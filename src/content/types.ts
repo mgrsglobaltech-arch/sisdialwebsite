@@ -28,18 +28,21 @@ export type SiteSettings = {
   walletNote: string;
   networkNote: string;
   visionStatement: string | null;
-  influencerCommissionPct: number | null;
+  /** Evening hours by city tier, e.g. Tier 1 & 2: 5 PM – 10 PM. */
+  eveningHours: { tiers: string; hours: string }[];
 };
 
 /** A named stop on a route, placed on the map when the city is zoomed in. */
 export type Stop = { name: string; lat: number; lng: number };
-export type Route = { name: string; areas: string | null; stops?: Stop[] | null };
+/** Franchise model of the vehicle on this route. */
+export type FranchiseCode = "FOFO" | "FOCO" | "FICO";
+export type Route = { name: string; areas: string | null; stops?: Stop[] | null; model?: FranchiseCode | null };
 
 export type City = {
   slug: string;
   name: string;
   state: "Andhra Pradesh" | "Telangana";
-  tier: 1 | 2;
+  tier: 1 | 2 | 3 | 4;
   lat: number;
   lng: number;
   vehicles: number;
@@ -51,13 +54,15 @@ export type Package = {
   key: "static" | "multi" | "dedicated" | "classifieds";
   name: string;
   word: string; // big background word in the slider
-  slot: string; // "Evening · LED screen"
+  slot: string; // "Evening · LED hologram"
   description: string;
   durations: string[];
   pricing:
-    | { kind: "perDay"; amount: number | null; examples: { days: number; total: number }[] }
+    | { kind: "perDay"; amount: number | null; examples: { days: number; total: number | null }[] }
     | { kind: "fixed"; amount: number | null; label: string };
   extras: string | null;
+  /** A short line under the price, e.g. how packages compare with the daily rate. */
+  note?: string | null;
   accent: string;
   background: string;
   order: number;
@@ -65,6 +70,10 @@ export type Package = {
 
 export type BackpackOffer = {
   pricePerDevicePerDay: number;
+  /** Book at least this many days before the campaign starts. */
+  leadDays: number;
+  /** Cities to name for on-request bookings, beyond the tiers. */
+  onRequest: string;
   tiers: { name: string; cities: string; minimum: number }[];
 };
 
@@ -85,7 +94,7 @@ export type Client = {
   logo: Img;
   link: string | null;
   order: number;
-  /** Show this client's logo as an ad on the LED truck screens and hologram backpacks. */
+  /** Show this client's logo as an ad on the LED hologram trucks and 3D hologram backpacks. */
   onScreens: boolean;
   /** Screen background behind the logo, and the light it throws (CSS colours). */
   screenBackground: string;

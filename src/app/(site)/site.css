@@ -766,3 +766,12 @@ html.intro-skip .intro-panel.bot{animation-name:panelOutB!important}
 .ig-grid{grid-template-columns:repeat(3,1fr)}@media (max-width:900px){.ig-grid{grid-template-columns:repeat(2,1fr)}}
 .ig-slot.filled{aspect-ratio:4/5}
 @media (max-width:900px){.ig-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,64%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}.ig-slot.filled{scroll-snap-align:start;aspect-ratio:9/16}}
+/* Inputs for the apps, Dec 2026: evening hours, package note, franchise model tags, availability link. */
+.pk .info .hours{margin-top:10px;font-size:.82rem;color:var(--muted-d)}
+.pk .price .pnote{margin:12px 0 0 auto;max-width:30ch;font-size:.82rem;color:var(--muted-d);text-align:right}
+.city .models{display:flex;gap:6px;margin-top:8px}
+.city .mtag{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:rgba(153,195,83,.14);border:1px solid rgba(153,195,83,.4);color:#D9EBC0}
+.net .avail{margin-top:14px}
+.net .avail-note{margin-top:10px;font-size:.82rem;color:var(--muted-d)}
+.net .grid>*{min-width:0}.net .avail{white-space:normal;max-width:100%}
+.city>div:first-child{min-width:0}.city .models{flex-wrap:wrap}.city .ph{white-space:normal}

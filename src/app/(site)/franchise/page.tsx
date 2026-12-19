@@ -10,7 +10,7 @@ import { Split } from "@/components/Split";
 
 export const metadata: Metadata = {
   title: "Ad Vehicle Franchise: FOFO, FOCO & FICO",
-  description: "Run a Sisdial LED ad vehicle in your city. Three franchise models: FOFO, FOCO and FICO. Earn 70% of the business Sisdial brings on FOFO, with weekly payouts.",
+  description: "Run a Sisdial LED hologram ad vehicle in your city. Three franchise models: FOFO, FOCO and FICO. Earn 70% of the business Sisdial brings on FOFO, with weekly payouts.",
   alternates: { canonical: "/franchise" },
 };
 

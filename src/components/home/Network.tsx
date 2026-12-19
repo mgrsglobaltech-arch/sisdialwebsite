@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { City, Content } from "@/content/types";
 import { AP, GEO, INDIA, TS, project } from "@/lib/geo/india";
@@ -232,11 +233,14 @@ export function Network({ content, headingLevel = 2 }: { content: Content; headi
             <div className="cities">
               {live.map(c => (
                 <button key={c.slug} className={"city rv" + (sel === c.slug ? " sel" : "")} aria-pressed={sel === c.slug} onClick={() => selectCity(c.slug, "map")}>
-                  <div><b>{c.name}</b><span>{c.state} · {c.routes.map((r, i) => <Fragment key={r.name}>{i > 0 && " / "}{r.areas ?? <Ph>Areas to confirm</Ph>}</Fragment>)}</span></div>
+                  <div><b>{c.name}</b><span>{c.state} · {c.routes.map((r, i) => <Fragment key={r.name}>{i > 0 && " / "}{r.areas ?? <Ph>Areas to confirm</Ph>}</Fragment>)}</span>
+                    <span className="models">{c.routes.map(r => <em key={r.name} className="mtag" title={`${r.name}: franchise model`}>{r.model ?? <Ph>FOFO / FOCO</Ph>}</em>)}</span></div>
                   <div className="vc">{c.vehicles}<small>{c.vehicles === 1 ? "vehicle" : "vehicles"}</small></div>
                 </button>
               ))}
             </div>
+            {city && <Link className="btn btn-green avail" href={`/contact?${new URLSearchParams({ topic: "Vehicle ads", message: `Please share available dates for ${city.name} (${plural(city.vehicles, "vehicle")}).` })}`}>Check dates in {city.name} <span className="arr">→</span></Link>}
+            <p className="avail-note">Live slot availability by date comes with the Sisdial app. Until then, we confirm dates by phone or WhatsApp.</p>
             <div className="soon-card rv">{content.settings.networkNote}</div>
           </div>
         </div>
