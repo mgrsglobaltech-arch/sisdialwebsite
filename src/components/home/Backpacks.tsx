@@ -9,8 +9,9 @@ import { Split } from "@/components/Split";
 
 /** The real campaign reel: which campaign is on screen, by time in /campaigns/bp-reel.mp4. */
 const REEL = [
-  { t: 0, label: "CMR Shopping Mall" }, { t: 3.5, label: "Wonderla" }, { t: 7, label: "CMR Shopping Mall" },
-  { t: 10.5, label: "Wonderla" }, { t: 14, label: "CMR Shopping Mall" }, { t: 16.5, label: "Wonderla" },
+  { t: 0, label: "CMR Shopping Mall" }, { t: 3.5, label: "Wonderla" }, { t: 7, label: "Valli Silks" },
+  { t: 10.5, label: "CMR Shopping Mall" }, { t: 14, label: "Valli Silks" }, { t: 17, label: "Wonderla" },
+  { t: 20.5, label: "Valli Silks" }, { t: 23, label: "CMR Shopping Mall" }, { t: 25.5, label: "Wonderla" },
 ];
 
 /** A muted video that loads and plays only while on screen; with reduced motion it waits for a tap. */
@@ -47,8 +48,8 @@ export function BackpackStage() {
     <div className="bp-stage bp-real rv">
       <div className="bp-amb" aria-hidden="true" />
       <div className="bp-reel">
-        <LazyVideo src="/campaigns/bp-reel.mp4" poster="/campaigns/bp-reel-poster.webp" label="Hologram backpack campaigns for CMR Shopping Mall and Wonderla in Hyderabad" onTime={onTime} />
-        <div className="bp-live"><i />Live campaign · Hyderabad</div>
+        <LazyVideo src="/campaigns/bp-reel.mp4" poster="/campaigns/bp-reel-poster.webp" label="Hologram backpack campaigns for CMR Shopping Mall, Wonderla and Valli Silks" onTime={onTime} />
+        <div className="bp-live"><i />Real campaign footage</div>
         <div className="bp-cap" aria-live="off"><small>Client</small><b key={label}>{label}</b></div>
       </div>
       <div className="bp-spec"><span>3D hologram fan</span><span>2 × 2 ft transparent case</span><span>Worn as a backpack</span></div>

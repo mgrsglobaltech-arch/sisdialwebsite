@@ -763,3 +763,5 @@ html.intro-skip .intro-panel.bot{animation-name:panelOutB!important}
 @media (max-width:900px){.bp-stage.bp-real{aspect-ratio:4/5}}
 @media (max-width:520px){.ig-grid{gap:8px}}
 @media (max-width:600px){.bp-stage.bp-real .bp-spec{display:none}.bp-reel{margin-top:0;height:90%}}
+.ig-grid{grid-template-columns:repeat(3,1fr)}@media (max-width:900px){.ig-grid{grid-template-columns:repeat(2,1fr)}}
+.ig-slot.filled{aspect-ratio:4/5}

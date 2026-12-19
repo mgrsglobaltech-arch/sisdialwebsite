@@ -136,12 +136,14 @@ export const seed: Content = {
     { name: "Backpack billboards", description: "3D hologram backpacks worn by promoters in crowded places." },
   ],
 
-  // Real campaigns filmed by the Sisdial team in Hyderabad (audio removed).
+  // Real campaigns filmed by the Sisdial team (audio removed). Valli Silks city to confirm.
   gallery: [
     { kind: "video", src: "/campaigns/wonderla-campaign.mp4", poster: "/campaigns/wonderla-campaign-poster.webp", caption: "Wonderla Amusement Park", city: "Hyderabad" },
     { kind: "video", src: "/campaigns/cmr-campaign.mp4", poster: "/campaigns/cmr-campaign-poster.webp", caption: "CMR Shopping Mall", city: "Hyderabad" },
+    { kind: "video", src: "/campaigns/valli-silks-campaign.mp4", poster: "/campaigns/valli-silks-campaign-poster.webp", caption: "Valli Silks", city: null },
+    { kind: "image", src: "/campaigns/wonderla-glowing-line.webp", caption: "Wonderla · promoters on a night street", city: "Hyderabad" },
+    { kind: "image", src: "/campaigns/valli-silks-street-line.webp", caption: "Valli Silks · walking the main road", city: null },
     { kind: "image", src: "/campaigns/cmr-mall-entrance.webp", caption: "CMR Shopping Mall · at the entrance", city: "Hyderabad" },
-    { kind: "image", src: "/campaigns/wonderla-night-street.webp", caption: "Wonderla · night street walk", city: "Hyderabad" },
   ],
 
   faqs: [
