@@ -4,59 +4,54 @@ import { useEffect, useRef, useState } from "react";
 import { withMotion } from "@/lib/motion";
 import type { Content } from "@/content/types";
 import { inr, plural } from "@/lib/format";
-import { TONES, walkerHTML } from "@/lib/scene/walker";
-import { LANES, streetHTML } from "@/lib/scene/street";
-import { esc, reducedMotion } from "@/lib/scene/util";
-import { whenNear } from "@/lib/scene/when-near";
+import { reducedMotion } from "@/lib/scene/util";
 import { Split } from "@/components/Split";
 
-const MARK = '<svg class="logo" viewBox="0 0 100 112"><use href="#sisdial-mark"/></svg>';
-/** Promoters walking down a night market street with hologram backpacks that cycle through the Sisdial mark and client logos. */
-export function BackpackStage({ content }: { content: Content }) {
-  const ref = useRef<HTMLDivElement>(null);
+/** The real campaign reel: which campaign is on screen, by time in /campaigns/bp-reel.mp4. */
+const REEL = [
+  { t: 0, label: "CMR Shopping Mall" }, { t: 3.5, label: "Wonderla" }, { t: 7, label: "CMR Shopping Mall" },
+  { t: 10.5, label: "Wonderla" }, { t: 14, label: "CMR Shopping Mall" }, { t: 16.5, label: "Wonderla" },
+];
+
+/** A muted video that loads and plays only while on screen; with reduced motion it waits for a tap. */
+export function LazyVideo({ src, poster, label, className, onTime }: { src: string; poster?: string | null; label: string; className?: string; onTime?: (t: number) => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [still, setStill] = useState(false);
   useEffect(() => {
-    const stage = ref.current!;
-    return whenNear(stage, () => {
+    const v = ref.current!;
     const reduce = reducedMotion();
-    const clients = content.clients.filter(c => c.onScreens).slice(0, 8);
-    const items = [{ c: "#99C353", h: MARK }, ...clients.slice(0, 3).map(c => ({ c: c.glow, h: `<img class="clogo" src="${esc(c.logo.src)}" alt="">` })),
-      { c: "#99C353", h: MARK }, ...clients.slice(3).map(c => ({ c: c.glow, h: `<img class="clogo" src="${esc(c.logo.src)}" alt="">` }))];
-    const timers: ReturnType<typeof setInterval>[] = [];
-    const street = document.createElement("div");
-    street.className = "street" + (reduce ? " still" : "");
-    street.innerHTML = streetHTML();
-    stage.prepend(street);
-    const world = street.querySelector<HTMLElement>(".world")!;
-    const walkers = LANES.map((lane, k) => {
-      const lanes = document.createElement("div");
-      lanes.className = `bp-lane drift-${lane.drift}`;
-      lanes.style.cssText = `left:${lane.left}cqw;--z:${lane.z}cqw;animation-delay:${lane.delay}s`;
-      const w = document.createElement("div");
-      const d = `${(-k * 0.37).toFixed(2)}s`;
-      w.className = "walker"; w.style.animationDelay = d;
-      w.innerHTML = walkerHTML(k, TONES[k % TONES.length]);
-      w.querySelectorAll<HTMLElement>(".leg,.arm").forEach(x => (x.style.animationDelay = d));
-      lanes.appendChild(w); world.appendChild(lanes);
-      const img = w.querySelector<HTMLElement>(".img")!;
-      img.innerHTML = items.map(it => `<div class="item" style="--c:${it.c}">${it.h}</div>`).join("") + "<i></i><i></i><i></i><i></i><i></i>";
-      const els = [...img.querySelectorAll<HTMLElement>(".item")]; let i = k * 2;
-      const show = () => {
-        els.forEach(x => x.classList.remove("on")); els[i % els.length].classList.add("on");
-        w.style.setProperty("--c", items[i % items.length].c); i++;
-      };
-      show(); if (!reduce) timers.push(setInterval(show, 2800 + k * 350));
-      return lanes;
-    });
-    // Animations only run while the street is on screen.
-    const io = new IntersectionObserver(([e]) => street.classList.toggle("paused", !e.isIntersecting));
-    io.observe(stage);
-    return () => { io.disconnect(); timers.forEach(clearInterval); walkers.forEach(w => w.remove()); street.remove(); };
-    });
-  }, [content.clients]);
+    if (reduce) { requestAnimationFrame(() => setStill(true)); return; }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!v.src) v.src = src; v.play().catch(() => setStill(true)); } else v.pause();
+    }, { threshold: 0.35 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
   return (
-    <div className="bp-stage rv" ref={ref} aria-hidden="true">
+    <>
+      <video ref={ref} className={className} poster={poster ?? undefined} muted loop playsInline preload="none" aria-label={label}
+        onTimeUpdate={onTime ? e => onTime(e.currentTarget.currentTime) : undefined} onPlay={() => setStill(false)} />
+      {still && <button type="button" className="vplay" aria-label={`Play ${label}`} onClick={() => { const v = ref.current!; if (!v.src) v.src = src; v.play(); }}><span aria-hidden="true" /></button>}
+    </>
+  );
+}
+
+/** Real hologram backpack campaigns in Hyderabad's streets, as a vertical reel over a blurred copy of itself. */
+export function BackpackStage() {
+  const [label, setLabel] = useState(REEL[0].label);
+  const onTime = (t: number) => {
+    const seg = [...REEL].reverse().find(r => t >= r.t) ?? REEL[0];
+    if (seg.label !== label) setLabel(seg.label);
+  };
+  return (
+    <div className="bp-stage bp-real rv">
+      <div className="bp-amb" aria-hidden="true" />
+      <div className="bp-reel">
+        <LazyVideo src="/campaigns/bp-reel.mp4" poster="/campaigns/bp-reel-poster.webp" label="Hologram backpack campaigns for CMR Shopping Mall and Wonderla in Hyderabad" onTime={onTime} />
+        <div className="bp-live"><i />Live campaign · Hyderabad</div>
+        <div className="bp-cap" aria-live="off"><small>Client</small><b key={label}>{label}</b></div>
+      </div>
       <div className="bp-spec"><span>3D hologram fan</span><span>2 × 2 ft transparent case</span><span>Worn as a backpack</span></div>
-      <div className="bp-place"><i />Laad Bazaar, Hyderabad · by night</div>
     </div>
   );
 }
@@ -116,19 +111,20 @@ export function Backpacks({ content }: { content: Content }) {
           <p className="lede rv">A 3D hologram fan in a 2 × 2 ft transparent case, worn like a backpack by trained promoters. Your ad floats in the air, right where customers walk: markets, malls, bus stands, events and college fests.</p>
         </div>
         <div className="bp-grid">
-          <BackpackStage content={content} />
+          <BackpackStage />
           <BackpackCalculator content={content} />
         </div>
         <div className="ig rv">
           <div className="ig-head"><b>See our backpack campaigns</b><a href={content.settings.social.instagram} rel="noopener" className="btn btn-ghost-dark">@sisdialprivatelimited on Instagram <span className="arr">→</span></a></div>
           <div className="ig-grid">
             {content.gallery.map((g, i) => (
-              <div className="ig-slot" key={i}>
+              <figure className={"ig-slot" + (g.src ? " filled" : "")} key={i}>
                 {g.src ? (g.kind === "video"
-                  ? <video src={g.src} muted loop playsInline autoPlay preload="none" aria-label={g.caption} />
-                  : <img src={g.src} alt={g.caption} loading="lazy" />)
+                  ? <LazyVideo src={g.src} poster={g.poster} label={`${g.caption} campaign video`} />
+                  : <img src={g.src} alt={g.caption} loading="lazy" decoding="async" />)
                   : <span className="ph">[{g.caption} {i + 1}]</span>}
-              </div>
+                {g.src && <figcaption><b>{g.caption}</b>{g.city && <small>{g.city}</small>}</figcaption>}
+              </figure>
             ))}
           </div>
         </div>

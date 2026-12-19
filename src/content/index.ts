@@ -19,7 +19,7 @@ const QUERY = `{
     "logo": { "src": logo.asset->url, "width": logo.asset->metadata.dimensions.width, "height": logo.asset->metadata.dimensions.height, "alt": name } },
   "services": *[_type == "service"] | order(order asc){ name, description },
   "gallery": *[_type == "galleryItem"] | order(order asc){ kind, caption, city,
-    "src": coalesce(video.asset->url, image.asset->url) },
+    "src": coalesce(video.asset->url, image.asset->url), "poster": poster.asset->url },
   "faqs": *[_type == "faq"] | order(order asc){ question, answer },
   "legal": *[_type == "legalPage"]{ "slug": slug.current, title, updated, intro, sections }
 }`;

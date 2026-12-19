@@ -15,7 +15,7 @@ Content Sisdial still has to supply. Each shows on the site as a yellow [PLACEHO
 - [ ] Campaign photos and videos for the gallery (vehicles and backpacks)
 - [ ] Route areas for Tirupati and Hyderabad, with a map position for each area (they appear on the zoomed map)
 - [ ] Confirm the map positions of the Visakhapatnam route stops (approximate locality centres for now)
-- [ ] Real photos or videos of hologram backpack promoters in city streets, to replace or sit behind the drawn street scene
+- [x] Real backpack campaign footage (Wonderla and CMR, Hyderabad) on the home page and in the campaigns gallery; more campaigns welcome
 - [ ] Hyderabad office address wording (confirm "Saraswathi Plaza, Srinagar Colony Main Road")
 - [ ] App store links when the three apps launch
 

@@ -95,7 +95,7 @@ export type Client = {
 
 export type Service = { name: string; description: string };
 
-export type GalleryItem = { kind: "image" | "video"; src: string | null; caption: string; city: string | null };
+export type GalleryItem = { kind: "image" | "video"; src: string | null; caption: string; city: string | null; poster?: string | null };
 
 export type Faq = { question: string; answer: string };
 

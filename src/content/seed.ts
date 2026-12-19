@@ -136,11 +136,12 @@ export const seed: Content = {
     { name: "Backpack billboards", description: "3D hologram backpacks worn by promoters in crowded places." },
   ],
 
+  // Real campaigns filmed by the Sisdial team in Hyderabad (audio removed).
   gallery: [
-    { kind: "image", src: null, caption: "Campaign photo", city: null },
-    { kind: "image", src: null, caption: "Campaign photo", city: null },
-    { kind: "video", src: null, caption: "Campaign video", city: null },
-    { kind: "image", src: null, caption: "Campaign photo", city: null },
+    { kind: "video", src: "/campaigns/wonderla-campaign.mp4", poster: "/campaigns/wonderla-campaign-poster.webp", caption: "Wonderla Amusement Park", city: "Hyderabad" },
+    { kind: "video", src: "/campaigns/cmr-campaign.mp4", poster: "/campaigns/cmr-campaign-poster.webp", caption: "CMR Shopping Mall", city: "Hyderabad" },
+    { kind: "image", src: "/campaigns/cmr-mall-entrance.webp", caption: "CMR Shopping Mall · at the entrance", city: "Hyderabad" },
+    { kind: "image", src: "/campaigns/wonderla-night-street.webp", caption: "Wonderla · night street walk", city: "Hyderabad" },
   ],
 
   faqs: [

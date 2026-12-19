@@ -51,7 +51,7 @@ export default async function PackagesPage() {
             <div><p className="eyebrow rv">Backpack billboards</p><Split>Price your <em>walking ads.</em></Split></div>
             <p className="lede rv">{inr(backpack.pricePerDevicePerDay)} per device per day. Minimum {backpack.tiers.map(t => `${t.minimum} devices in ${t.name} (${t.cities})`).join(" and ")}.</p>
           </div>
-          <div className="bp-grid"><BackpackStage content={content} /><BackpackCalculator content={content} /></div>
+          <div className="bp-grid"><BackpackStage /><BackpackCalculator content={content} /></div>
         </div>
       </section>
       <Band>

@@ -109,6 +109,7 @@ const galleryItem = defineType({
     defineField({ name: "kind", type: "string", options: { list: ["image", "video"], layout: "radio" }, initialValue: "image" }),
     defineField({ name: "image", type: "image", hidden: ({ parent }) => parent?.kind === "video" }),
     defineField({ name: "video", type: "file", options: { accept: "video/mp4,video/webm" }, hidden: ({ parent }) => parent?.kind !== "video" }),
+    defineField({ name: "poster", type: "image", description: "Still frame shown before the video plays.", hidden: ({ parent }) => parent?.kind !== "video" }),
     defineField({ name: "caption", type: "string", validation: req }), defineField({ name: "city", type: "string" }), order,
   ],
 });
