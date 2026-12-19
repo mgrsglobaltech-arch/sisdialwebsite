@@ -1,4 +1,4 @@
-/* Truck drawing and LED-screen ad rotation. Ported from the approved demo (demo/src/app.js). Client-side only. */
+/* Sisdial e-trike drawing (3 ft × 5 ft display frame on the rear bed) and the display's ad rotation. */
 import { loadMotion, motionNow } from "@/lib/motion";
 import { esc } from "./util";
 
@@ -26,18 +26,17 @@ function slideHTML(a: ScreenAd, tag: string, opacity: string) {
 
 let tid = 0;
 
-function wheel(cx: number, p: string) {
-  let lugs = ""; for (let a = 0; a < 360; a += 60) lugs += `<circle cx="${cx}" cy="342" r="3.2" fill="#3A3F46" transform="rotate(${a} ${cx} 360)"/>`;
-  let spokes = ""; for (let a = 0; a < 360; a += 36) spokes += `<rect x="${cx - 1.5}" y="328" width="3" height="18" rx="1.5" fill="#6E747C" transform="rotate(${a} ${cx} 360)"/>`;
-  return `<circle cx="${cx}" cy="360" r="57" fill="url(#${p}t)"/>
-  <circle cx="${cx}" cy="360" r="57" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="2"/>
-  <g class="wheel"><circle cx="${cx}" cy="360" r="45" fill="none" stroke="#1A1C20" stroke-width="5" stroke-dasharray="3 5"/>
-  <circle cx="${cx}" cy="360" r="34" fill="url(#${p}r)"/>${spokes}
-  <circle cx="${cx}" cy="360" r="34" fill="none" stroke="#2A2E34" stroke-width="2"/>${lugs}
-  <circle cx="${cx}" cy="360" r="9" fill="url(#${p}r)" stroke="#2A2E34" stroke-width="2"/></g>
-  <path d="M${cx - 44} 342 A48 48 0 0 1 ${cx + 10} 313" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>`;
+/** Alloy wheel for the e-trike: tyre, five-spoke rim and hub. The spinning part has class "wheel". */
+function wheel(cx: number, cy: number, r: number, p: string) {
+  let spokes = "";
+  for (let a = 0; a < 360; a += 72) spokes += `<path d="M${cx - r * 0.07} ${cy - r * 0.16} L${cx - r * 0.13} ${cy - r * 0.56} Q${cx} ${cy - r * 0.62} ${cx + r * 0.13} ${cy - r * 0.56} L${cx + r * 0.07} ${cy - r * 0.16} Z" fill="url(#${p}r)" transform="rotate(${a} ${cx} ${cy})"/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${p}t)"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="2"/>
+  <g class="wheel"><circle cx="${cx}" cy="${cy}" r="${r * 0.66}" fill="#2A2E34"/><circle cx="${cx}" cy="${cy}" r="${r * 0.62}" fill="#15181C"/>${spokes}
+  <circle cx="${cx}" cy="${cy}" r="${r * 0.62}" fill="none" stroke="url(#${p}r)" stroke-width="3"/>
+  <circle cx="${cx}" cy="${cy}" r="${r * 0.18}" fill="url(#${p}r)" stroke="#2A2E34" stroke-width="2"/></g>
+  <path d="M${cx - r * 0.8} ${cy - r * 0.35} A${r * 0.85} ${r * 0.85} 0 0 1 ${cx + r * 0.1} ${cy - r * 0.84}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>`;
 }
-function rivets(y: number) { let h = ""; for (let x = 30; x < 600; x += 28) h += `<circle cx="${x}" cy="${y}" r="1.8" fill="#6B7380"/>`; return h; }
 
 /** Hidden slides stay at a tiny opacity (not 0) so browsers paint them once, up front; Chrome counts later reveals from 0 as new LCP entries. */
 const HIDDEN = "0.001";
@@ -46,61 +45,63 @@ const HIDDEN = "0.001";
 export function truckHTML(p: string, ads: ScreenAd[], { lights = true, on = true, banner = false } = {}) {
   const all = [...ads, SOLO];
   const slides = all.map((a, n) => slideHTML(a, n === ads.length ? "DEDICATED" : `AD ${String(n + 1).padStart(2, "0")}/10`, on && n === 0 ? "1" : HIDDEN)).join("");
+  // Electric three-wheeler with a 3 ft × 5 ft display frame on the rear bed, side view facing right. viewBox 640 × 520.
   return `<div class="truck${lights ? " lights" : ""}${on ? " on" : ""}" style="--glow:${on ? all[0].glow : "transparent"}">
   <div class="spill"></div>
-  <svg class="body" viewBox="0 0 900 420" aria-hidden="true">
+  <svg class="body" viewBox="0 0 640 520" aria-hidden="true">
     <defs>
-      <linearGradient id="${p}c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9DAD4"/><stop offset=".35" stop-color="#F7F7F3"/><stop offset=".8" stop-color="#E4E5DF"/><stop offset="1" stop-color="#B9BCB5"/></linearGradient>
-      <linearGradient id="${p}cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-      <linearGradient id="${p}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A6678"/><stop offset=".45" stop-color="#151A22"/><stop offset=".7" stop-color="#0B0E13"/><stop offset="1" stop-color="#2C3542"/></linearGradient>
-      <linearGradient id="${p}gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="${p}f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B424D"/><stop offset=".12" stop-color="#252A32"/><stop offset=".88" stop-color="#15181D"/><stop offset="1" stop-color="#0B0D10"/></linearGradient>
       <linearGradient id="${p}b" x1="0" x2="1"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".5"/><stop offset=".4" stop-color="#FFF3CF" stop-opacity=".18"/><stop offset="1" stop-color="#FFF3CF" stop-opacity="0"/></linearGradient>
       <radialGradient id="${p}s"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".6" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      <linearGradient id="${p}x" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B424D"/><stop offset=".08" stop-color="#252A32"/><stop offset=".92" stop-color="#15181D"/><stop offset="1" stop-color="#0B0D10"/></linearGradient>
       <linearGradient id="${p}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AA1AA"/><stop offset=".45" stop-color="#E9ECEF"/><stop offset="1" stop-color="#5D636B"/></linearGradient>
+      <linearGradient id="${p}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C7CCD2"/><stop offset=".5" stop-color="#F4F6F8"/><stop offset="1" stop-color="#7C838C"/></linearGradient>
+      <linearGradient id="${p}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A525D"/><stop offset="1" stop-color="#1E2329"/></linearGradient>
       <radialGradient id="${p}t" cx=".45" cy=".42"><stop offset=".55" stop-color="#2B2E34"/><stop offset=".82" stop-color="#16181C"/><stop offset="1" stop-color="#050607"/></radialGradient>
       <radialGradient id="${p}r" cx=".4" cy=".35"><stop offset="0" stop-color="#F2F4F6"/><stop offset=".55" stop-color="#A7ADB5"/><stop offset="1" stop-color="#4C525A"/></radialGradient>
       <radialGradient id="${p}h"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".25" stop-color="#FFE9A8" stop-opacity=".8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
       <radialGradient id="${p}rl"><stop offset="0" stop-color="#FF4A3D" stop-opacity=".9"/><stop offset="1" stop-color="#FF4A3D" stop-opacity="0"/></radialGradient>
     </defs>
-    <ellipse cx="450" cy="414" rx="480" ry="16" fill="url(#${p}s)"/>
-    <path class="beam" d="M884 240 L1600 140 L1600 380 Z" fill="url(#${p}b)"/>
-    <rect x="18" y="26" width="590" height="306" rx="14" fill="url(#${p}x)"/>
-    <rect x="18.5" y="26.5" width="589" height="305" rx="14" fill="none" stroke="#4A525E" stroke-width="1.5"/>
-    <path d="M34 28 H592" stroke="#B9CCE6" stroke-opacity=".45" stroke-width="1.5"/>
-    ${rivets(39)}${rivets(320)}
-    <rect x="30" y="18" width="566" height="9" rx="4.5" fill="#99C353"/><rect x="30" y="18" width="566" height="3" rx="1.5" fill="#fff" opacity=".35"/>
-    <rect x="9" y="282" width="11" height="34" rx="3" fill="#5A1410"/><rect class="tl" x="9" y="282" width="11" height="34" rx="3" fill="#FF3B30"/>
-    <circle class="tl" cx="14" cy="299" r="34" fill="url(#${p}rl)"/>
-    <rect x="12" y="330" width="872" height="22" rx="6" fill="#0D0F12"/>
-    <rect x="410" y="350" width="120" height="26" rx="10" fill="url(#${p}m)" opacity=".42"/>
-    <rect x="418" y="355" width="104" height="1.5" fill="#fff" opacity=".25"/>
-    <path d="M620 330 V128 Q620 112 636 112 H752 Q766 112 774 124 L838 214 Q842 220 852 222 L872 226 Q886 229 886 244 V318 Q886 330 874 330 Z" fill="url(#${p}c)"/>
-    <path d="M620 330 V128 Q620 112 636 112 H752 Q766 112 774 124 L838 214 Q842 220 852 222 L872 226 Q886 229 886 244 V318 Q886 330 874 330 Z" fill="url(#${p}cv)"/>
-    <path d="M636 113 H752 Q764 113 772 124" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
-    <path d="M640 132 H748 Q756 132 761 139 L812 212 H640 Z" fill="url(#${p}g)"/>
-    <path d="M640 132 H748 Q756 132 761 139 L812 212 H640 Z" fill="none" stroke="#0A0C10" stroke-width="3"/>
-    <path d="M708 136 H736 L690 210 H662 Z" fill="url(#${p}gl)"/>
-    <path d="M744 136 H752 L708 210 H700 Z" fill="#fff" opacity=".07"/>
-    <rect x="652" y="190" width="40" height="3" rx="1.5" fill="#99C353" opacity=".35"/>
-    <path d="M622 226 H848" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
-    <rect x="620" y="262" width="266" height="13" fill="#99C353"/><rect x="620" y="262" width="266" height="3" fill="#fff" opacity=".35"/><rect x="620" y="275" width="266" height="5" fill="#4E5157"/>
-    <path d="M702 216 V326" stroke="#9A9D96" stroke-width="1.5"/><path d="M704 216 V326" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>
-    <rect x="714" y="234" width="26" height="6" rx="3" fill="url(#${p}m)"/>
-    <use href="#sisdial-mark" x="636" y="222" width="34" height="38"/>
-    <path d="M808 170 Q800 168 798 176 L798 190" fill="none" stroke="#1B1F25" stroke-width="3"/>
-    <rect x="788" y="160" width="12" height="38" rx="4" fill="#1B1F25"/><rect x="790" y="163" width="3" height="32" rx="1.5" fill="#fff" opacity=".18"/>
-    <path d="M705 330 A64 64 0 0 1 819 330 Z" fill="#07080A"/>
-    <g opacity=".75">${[0,1,2,3,4].map(i=>`<rect x="876" y="${266+i*8}" width="9" height="4" rx="1.5" fill="#2A2E34"/>`).join("")}</g>
-    <rect x="868" y="234" width="18" height="22" rx="5" fill="#E9E4D2"/>
-    <rect class="hl" x="868" y="234" width="18" height="22" rx="5" fill="#FFFBEA"/>
-    <circle class="hl" cx="880" cy="245" r="46" fill="url(#${p}h)"/>
-    <rect x="846" y="288" width="10" height="7" rx="2" fill="#F2A33A"/>
-    <rect x="840" y="310" width="56" height="20" rx="6" fill="url(#${p}m)"/>
-    <rect x="690" y="318" width="44" height="7" rx="2" fill="#2A2E34"/>
-    ${wheel(150, p)}${wheel(275, p)}${wheel(762, p)}
+    <ellipse cx="330" cy="504" rx="300" ry="12" fill="url(#${p}s)"/>
+    <path class="beam" d="M560 312 L1260 210 L1260 440 Z" fill="url(#${p}b)"/>
+    <!-- display frame on the bed: removable banner by day, display by evening -->
+    <rect x="86" y="104" width="192" height="12" rx="4" fill="#99C353"/><rect x="86" y="104" width="192" height="4" rx="2" fill="#fff" opacity=".35"/>
+    <rect x="90" y="114" width="184" height="278" rx="6" fill="url(#${p}f)"/>
+    <rect x="90.5" y="114.5" width="183" height="277" rx="6" fill="none" stroke="#4A525E" stroke-width="1.5"/>
+    ${[124, 384].map(y => [100, 134, 168, 202, 236, 266].map(x => `<circle cx="${x}" cy="${y}" r="1.6" fill="#6B7380"/>`).join("")).join("")}
+    <!-- rear bed, mudguard, tail lights -->
+    <rect x="66" y="388" width="236" height="14" rx="3" fill="#4A525D"/><rect x="66" y="388" width="236" height="3" rx="1.5" fill="#fff" opacity=".35"/>
+    <rect x="74" y="402" width="220" height="22" rx="3" fill="url(#${p}k)"/>
+    <rect x="60" y="390" width="10" height="28" rx="3" fill="#5A1410"/><rect class="tl" x="60" y="390" width="10" height="28" rx="3" fill="#FF3B30"/>
+    <circle class="tl" cx="64" cy="404" r="30" fill="url(#${p}rl)"/>
+    <path d="M114 456 A60 60 0 0 1 230 440" fill="none" stroke="#353B44" stroke-width="11" stroke-linecap="round"/><path d="M118 448 A58 58 0 0 1 226 434" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+    <rect x="104" y="452" width="14" height="34" rx="2" fill="#2A2F36"/>
+    <!-- seat with backrest -->
+    <rect x="300" y="300" width="7" height="92" rx="3" fill="#3A414B"/>
+    <rect x="292" y="290" width="26" height="70" rx="7" fill="#2F353E" stroke="#6B7380" stroke-width="1.5"/>
+    <path d="M308 372 Q308 362 320 362 H392 Q404 362 404 374 V382 H308 Z" fill="#363C45" stroke="#6B7380" stroke-width="1.2"/><path d="M314 365 H390" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+    <!-- body under the seat, frame tubes, floorboard -->
+    <path d="M302 384 H412 Q424 384 422 396 L416 428 H310 Z" fill="url(#${p}k)"/>
+    <path d="M318 412 Q360 396 410 404" fill="none" stroke="#99C353" stroke-width="5" stroke-linecap="round"/>
+    <use href="#sisdial-mark" x="326" y="388" width="18" height="20"/>
+    <path d="M412 426 H470 Q492 426 500 404 L520 300" fill="none" stroke="#3A414B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M412 422 H469 Q488 422 495 403 L514 302" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+    <path d="M420 392 L512 316" fill="none" stroke="#3A414B" stroke-width="8" stroke-linecap="round"/><path d="M420 389 L510 314" stroke="#fff" stroke-opacity=".2" stroke-width="1.5"/>
+    <rect x="404" y="418" width="98" height="11" rx="4" fill="#3A414B"/><rect x="404" y="418" width="98" height="3" rx="1.5" fill="#fff" opacity=".12"/>
+    <!-- front fork, mudguard, headlamp, handlebar, mirrors -->
+    <path d="M514 288 L562 452" stroke="url(#${p}m)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M522 286 L568 448" stroke="url(#${p}m)" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <path d="M512 430 A56 56 0 0 1 614 424" fill="none" stroke="#353B44" stroke-width="9" stroke-linecap="round"/><path d="M516 424 A54 54 0 0 1 610 418" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+    <path d="M518 284 L500 258 L468 250" fill="none" stroke="#4A525D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="456" y="245" width="18" height="10" rx="4" fill="#2A2E34"/>
+    <path d="M482 252 L468 212" stroke="#6B7380" stroke-width="3"/><ellipse cx="462" cy="204" rx="14" ry="9" fill="#4A525D" stroke="#8A929C" transform="rotate(-18 462 204)"/>
+    <rect x="512" y="266" width="24" height="14" rx="3" fill="#0B0D10" stroke="#3A404A"/>
+    <circle cx="546" cy="316" r="19" fill="url(#${p}c)"/>
+    <circle cx="546" cy="316" r="14" fill="#E9E4D2"/>
+    <circle class="hl" cx="546" cy="316" r="14" fill="#FFFBEA"/>
+    <circle class="hl" cx="552" cy="316" r="52" fill="url(#${p}h)"/>
+    <rect x="530" y="344" width="10" height="6" rx="2" fill="#F2A33A"/>
+    ${wheel(170, 452, 50, p)}${wheel(564, 452, 50, p)}
   </svg>
-  <div class="screen">${slides}</div>${banner ? `<div class="banner"><small>DAYTIME · STATIC BANNER</small><strong>Your banner.<br>All day.</strong><p>One client · 25 days</p></div>` : ""}<div class="glass"></div></div>`;
+  <div class="screen">${slides}</div>${banner ? `<div class="banner"><small>Daytime · static banner</small><strong>Your banner.</strong><p>3 ft × 5 ft, 3 sides · 3 hours a day</p></div>` : ""}<div class="glass"></div></div>`;
 }
 
 export function makeTruck(host: HTMLElement, ads: ScreenAd[], { lights = true, on = true, banner = false, reduce = false } = {}): TruckApi {

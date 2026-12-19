@@ -775,3 +775,59 @@ html.intro-skip .intro-panel.bot{animation-name:panelOutB!important}
 .net .avail-note{margin-top:10px;font-size:.82rem;color:var(--muted-d)}
 .net .grid>*{min-width:0}.net .avail{white-space:normal;max-width:100%}
 .city>div:first-child{min-width:0}.city .models{flex-wrap:wrap}.city .ph{white-space:normal}
+/* ---------- Sisdial e-trike (lib/scene/truck.ts): 640 × 520 drawing, portrait display in the rear frame ---------- */
+.truck{aspect-ratio:640/520}
+.truck .screen,.truck .banner,.truck .glass{left:15.9375%;top:24.2308%;width:25%;height:48.846%;border-radius:1.2%/.8%}
+.truck .spill{left:6%;width:44%;top:90%;height:16%}
+.slide{padding:10cqh 9cqw 8cqh}
+.slide .tag{top:3.5cqh;right:6cqw;font-size:6cqw}
+.slide small{font-size:7.4cqw}
+.slide strong{font-size:16cqw;line-height:.95;margin:2.2cqh 0}
+.slide p{font-size:7.6cqw}
+.s-logo{gap:5cqh}
+.s-logo img{max-width:86cqw;max-height:44cqh}
+.s-logo p{font-size:6.6cqw;line-height:1.3}
+.s-sale{background:radial-gradient(circle at 84% 14%,#FF9AC0 0 9cqw,transparent 9.5cqw),#D93A72}
+.banner{padding:0 9cqw;background-size:14cqw 100%}
+.banner small{font-size:7cqw}
+.banner strong{font-size:17cqw;margin:2.4cqh 0}
+.banner p{font-size:7.4cqw;line-height:1.35}
+.hero-truck{width:min(430px,72vw,calc((100cqh - max(14svh,95px) - 18px) * 1.23))}
+.d2n .truck{width:min(470px,70vw,calc(56svh * 1.23))}
+.phone .scene .truck{left:30%;width:44%;bottom:11%}
+/* Zone offices, coming soon */
+.opin .ring-soon{fill:rgba(7,8,10,.6);stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:4 3}
+.opin.soon text{fill:rgba(255,255,255,.6);font-size:14px}
+.office-soon{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.office.small{padding:14px 18px}
+.office.small b{font-size:1.05rem}
+.soon-tag{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(153,195,83,.14);border:1px dashed rgba(153,195,83,.55);color:var(--green)}
+.light .soon-tag,.card-l .soon-tag{color:var(--green-d);background:rgba(74,122,30,.08);border-color:rgba(74,122,30,.45)}
+@media (max-width:420px){.office-soon{grid-template-columns:1fr}}
+/* Estimator: vehicle picks, ad type and booking calendar */
+.est .lbl .hint{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:6px}
+.cal{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;max-width:420px}
+.cal-skeleton{height:330px;background:linear-gradient(90deg,#f3f2ec,#faf9f5,#f3f2ec)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-family:var(--display);font-size:1.1rem;font-weight:600}
+.cal-head button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);font-size:1.2rem;line-height:1}
+.cal-head button:disabled{opacity:.35}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-grid .dow{text-align:center;font-size:.72rem;font-weight:600;color:var(--muted);padding:4px 0}
+.cal-grid .day{aspect-ratio:1;border-radius:10px;font-size:.9rem;font-weight:500;background:#F2F7EA;color:var(--ink);border:1.5px solid transparent;transition:background .15s}
+.cal-grid .day:hover:not(:disabled){border-color:var(--green)}
+.cal-grid .day:disabled{background:transparent;color:#C4C6CA}
+.cal-grid .day.busy{background:#FBEAEA;color:#B4232C;text-decoration:line-through}
+.cal-grid .day.in{background:var(--green);color:var(--ink);font-weight:700}
+.cal-grid .day.in.busy{background:#E5484D;color:#fff}
+.cal-grid .day.edge{background:var(--ink);color:#fff}
+.cal-grid .day.gift{position:relative}
+.cal-grid .day.gift::after{content:"free";position:absolute;left:0;right:0;bottom:2px;font-size:.55rem;font-weight:700;letter-spacing:.04em}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.74rem;color:var(--muted)}
+.cal-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cal-legend .l-in{background:var(--green)}.cal-legend .l-ok{background:#F2F7EA;border:1px solid #D8E6C2}.cal-legend .l-busy{background:#FBEAEA;border:1px solid #F0C4C4}
+.est .avail{margin-top:10px;font-size:.88rem;font-weight:600;color:var(--green-d)}
+.est .avail.no{color:#B4232C}
+.zone-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px;max-width:calc(66.66% - 6px)}
+.zone-row .card-l{padding:18px 22px;border-style:dashed}
+@media (max-width:900px){.zone-row{max-width:none}}

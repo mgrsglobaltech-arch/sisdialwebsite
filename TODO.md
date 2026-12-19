@@ -15,6 +15,9 @@ Content Sisdial still has to supply. Each shows on the site as a yellow [PLACEHO
 - [ ] Campaign photos and videos for the gallery (vehicles and backpacks)
 - [ ] Route areas for Tirupati and Hyderabad, with a map position for each area (they appear on the zoomed map)
 - [ ] Confirm the map positions of the Visakhapatnam route stops (approximate locality centres for now)
+- [ ] Enter booked dates per vehicle in Sanity (city → route → booked) so the website calendar shows real availability, until the app takes over
+- [ ] Prices for Dedicated (website shows ₹10,000/day for now) and Classifieds (5 + 1 days), and the 10/15/25-day Multi-Ads packages
+- [ ] Vijayawada and Visakhapatnam zone office addresses and phones when they open (untick "Coming soon" in Sanity)
 - [x] Real backpack campaign footage (Wonderla and CMR, Hyderabad) on the home page and in the campaigns gallery; more campaigns welcome
 - [ ] Hyderabad office address wording (confirm "Saraswathi Plaza, Srinagar Colony Main Road")
 - [ ] App store links when the three apps launch

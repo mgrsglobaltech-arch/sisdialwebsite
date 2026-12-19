@@ -10,7 +10,7 @@ import { Split } from "@/components/Split";
 
 export const metadata: Metadata = {
   title: "Ad Vehicle Franchise: FOFO, FOCO & FICO",
-  description: "Run a Sisdial LED hologram ad vehicle in your city. Three franchise models: FOFO, FOCO and FICO. Earn 70% of the business Sisdial brings on FOFO, with weekly payouts.",
+  description: "Run a Sisdial 3D branding vehicle in your city. Three franchise models: FOFO, FOCO and FICO. Earn 70% of the business Sisdial brings on FOFO, with weekly payouts.",
   alternates: { canonical: "/franchise" },
 };
 
@@ -19,7 +19,7 @@ const GET = [
   ["Driver app with proof videos", "Your driver goes on duty, loads approved ads and records the daily proof videos clients pay for."],
   ["Live GPS tracking", "See where your vehicle is and what it is playing, from the Sisdial Franchise app."],
   ["Clear payouts", "Bookings, earnings and payouts in one place. Weekly on FOFO, monthly on FOCO."],
-  ["Backpack billboards too", "Add hologram backpacks and earn at ₹2,000 per device per day."],
+  ["Backpack billboards too", "Add 3D backpacks and earn at ₹2,000 per device per day."],
   ["Training and branding", "Vehicle branding, ad formats and on-ground support from the Sisdial team."],
 ];
 
@@ -57,7 +57,7 @@ export default async function FranchisePage() {
         <p className="eyebrow rv">What you get</p>
         <Split>Everything but <em>the parking spot.</em></Split>
         <div className="cards3 rv dark-cards">
-          {GET.map(([h, p]) => <div className="card-l" key={h}><h3>{h}</h3><p>{h.startsWith("Backpack") ? `Add hologram backpacks and earn at ${inr(content.backpack.pricePerDevicePerDay)} per device per day.` : p}</p></div>)}
+          {GET.map(([h, p]) => <div className="card-l" key={h}><h3>{h}</h3><p>{h.startsWith("Backpack") ? `Add 3D backpacks and earn at ${inr(content.backpack.pricePerDevicePerDay)} per device per day.` : p}</p></div>)}
         </div>
       </Band>
       <Band>

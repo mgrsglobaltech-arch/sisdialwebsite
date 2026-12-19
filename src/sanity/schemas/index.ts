@@ -18,7 +18,8 @@ const siteSettings = defineType({
     defineField({ name: "offices", type: "array", group: "contact", of: [defineArrayMember({ type: "object", fields: [
       defineField({ name: "label", type: "string" }), defineField({ name: "city", type: "string" }), defineField({ name: "address", type: "string" }),
       defineField({ name: "pincode", type: "string" }), defineField({ name: "state", type: "string" }), defineField({ name: "phones", type: "array", of: [{ type: "string" }] }),
-      defineField({ name: "lat", type: "number" }), defineField({ name: "lng", type: "number" })], preview: { select: { title: "label", subtitle: "city" } } })] }),
+      defineField({ name: "lat", type: "number" }), defineField({ name: "lng", type: "number" }),
+      defineField({ name: "soon", title: "Coming soon (hide address)", type: "boolean", initialValue: false })], preview: { select: { title: "label", subtitle: "city" } } })] }),
     defineField({ name: "social", type: "object", group: "contact", fields: ["facebook", "instagram", "youtube"].map(n => defineField({ name: n, type: "url" })) }),
     defineField({ name: "apps", type: "array", group: "apps", of: [defineArrayMember({ type: "object", fields: [
       defineField({ name: "key", type: "string", options: { list: ["sisdial", "franchise", "driver"] } }), defineField({ name: "name", type: "string" }),
@@ -48,6 +49,10 @@ const city = defineType({
     defineField({ name: "vehicles", type: "number", initialValue: 0 }),
     defineField({ name: "routes", type: "array", of: [defineArrayMember({ type: "object", fields: [defineField({ name: "name", type: "string" }), defineField({ name: "areas", type: "string", description: placeholderNote }),
       defineField({ name: "model", title: "Franchise model", type: "string", options: { list: ["FOFO", "FOCO", "FICO"] } }),
+      defineField({ name: "booked", title: "Booked dates (shown in the website calendar)", type: "array", of: [defineArrayMember({ type: "object", fields: [
+        defineField({ name: "from", type: "date" }), defineField({ name: "to", type: "date" }),
+        defineField({ name: "type", type: "string", options: { list: [{ title: "Shared (Multi-Ads / Classifieds)", value: "shared" }, { title: "Solo (Dedicated)", value: "solo" }] }, initialValue: "shared" }),
+        defineField({ name: "slots", title: "Shared slots used (of 10)", type: "number" })] })] }),
       defineField({ name: "stops", type: "array", description: "Areas on this route, placed on the map when the city is zoomed in.", of: [defineArrayMember({ type: "object", fields: [defineField({ name: "name", type: "string" }), defineField({ name: "lat", type: "number" }), defineField({ name: "lng", type: "number" })] })] })] })] }),
     defineField({ name: "lat", type: "number" }), defineField({ name: "lng", type: "number" }), order,
   ],

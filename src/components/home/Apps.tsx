@@ -70,7 +70,7 @@ function SisdialScreen() {
     <div className="scr">
       <StatusBar />
       <div className="ah"><div><small>Book vehicles in</small><b>Visakhapatnam <span className="caret">▾</span></b></div><span className="av"><Ico d={I.bell} /><i /></span></div>
-      <div className="seg"><span className="on">LED hologram</span><span>Banner day</span><span>Backpacks</span></div>
+      <div className="seg"><span className="on">Evening 3D</span><span>Banner day</span><span>Backpacks</span></div>
       <div className="mapcard"><MiniMap /><span className="chip-live"><i />2 live now</span></div>
       <div className="vlist">
         <div className="vrow sel"><span className="vic" style={{ background: "#EEF6E2", color: "#5E8A22" }}><Ico d={I.car} /></span><div><b>VH-VSP-01</b><small>Jagadamba Jn · Dwaraka Nagar</small></div><span className="cbx"><Ico d={I.check} /></span></div>

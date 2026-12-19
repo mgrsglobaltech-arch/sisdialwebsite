@@ -11,7 +11,7 @@ import { Split } from "@/components/Split";
 
 export const metadata: Metadata = {
   title: "Vehicle Advertising Packages & Prices",
-  description: "LED hologram vehicle ads: Multi-Ads from ₹1,000 per vehicle per day, with cheaper 10, 15 and 25-day packages. Dedicated, Static Banner, Classifieds and 3D hologram backpacks.",
+  description: "3D branding vehicle ads: Multi-Ads from ₹1,000 per vehicle per day, with cheaper 10, 15 and 25-day packages. Dedicated, Static Banner, Classifieds and 3D backpacks.",
   alternates: { canonical: "/packages" },
 };
 
@@ -22,7 +22,7 @@ export default async function PackagesPage() {
     <>
       <PageHero eyebrow="Packages & prices" crumbs={[{ name: "Packages", path: "/packages" }]}
         title={<>Simple prices, <em>by the day.</em></>}
-        lede={`Book a printed banner for the day, a share of the evening LED hologram, the whole evening to yourself, or a classified. ${settings.gstNote}`} />
+        lede={`Book a printed banner for the day, a share of the evening 3D display, the whole evening to yourself, or a classified. ${settings.gstNote}`} />
       <Packages content={content} />
       <Band>
         <p className="eyebrow rv">All packages at a glance</p>

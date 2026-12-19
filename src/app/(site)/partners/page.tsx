@@ -8,7 +8,7 @@ import { Split } from "@/components/Split";
 
 export const metadata: Metadata = {
   title: "Influencer & Freelancer Partner Programme",
-  description: "Creators with 50K+ followers and freelance marketers: offer clients an Instagram post plus a Sisdial LED hologram vehicle ad from ₹1,000, and earn on every referral.",
+  description: "Creators with 50K+ followers and freelance marketers: offer clients an Instagram post plus a Sisdial 3D branding vehicle ad from ₹1,000, and earn on every referral.",
   alternates: { canonical: "/partners" },
 };
 
@@ -18,7 +18,7 @@ export default async function PartnersPage() {
     ["Sign up in the Sisdial app", "Create your partner profile and get your referral code and link."],
     ["Bring a brand", "Offer the combo: one day on your page plus one day on a Sisdial vehicle, from ₹1,000."],
     ["They book with your code", "The client books in the app or through our team using your code or link."],
-    ["You earn", "Earn on every referral, for vehicle ads or 3D hologram backpacks. What you earn depends on the product and the days booked. Track it in the app."],
+    ["You earn", "Earn on every referral, for vehicle ads or 3D backpacks. What you earn depends on the product and the days booked. Track it in the app."],
   ] as const;
   return (
     <>

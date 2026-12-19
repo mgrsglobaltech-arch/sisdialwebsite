@@ -68,9 +68,9 @@ export function DayToNight({ content }: { content: Content }) {
         <div className="d2n-city" id="d2nCity" aria-hidden="true" />
         <div className="ground" />
         <div className="steps">
-          <div className="step"><p className="eyebrow">09:00 · Daytime</p><h2>Static Banner, all day.</h2><p>One client&rsquo;s printed banner rides the vehicle&rsquo;s routes through the day. Booked for 25 days.</p></div>
-          <div className="step"><p className="eyebrow">5 PM · LED hologram on</p><h2>Multi-Ads light up the evening.</h2><p>The banner comes off and the LED hologram runs until 10 PM (4:30 to 9:30 PM in Tier 3 and 4 cities). Up to 10 brands share it; each 30-second ad plays 60 times an evening.</p></div>
-          <div className="step"><p className="eyebrow">Any evening</p><h2>Or go <em>Dedicated.</em></h2><p>Only your ad on the LED hologram, for a run of days or a single day for a birthday, anniversary or promotion.</p></div>
+          <div className="step"><p className="eyebrow">9 AM · Daytime</p><h2>Static Banner, 3 hours a day.</h2><p>A removable 3 ft × 5 ft printed banner on three sides of the vehicle, for 3 hours at times you choose: 9 AM to 12 PM or 10 AM to 1 PM. Booked for 25 days.</p></div>
+          <div className="step"><p className="eyebrow">5 PM · 3D display on</p><h2>Multi-Ads light up the evening.</h2><p>The banner comes off and the 3D display runs until 10 PM (4:30 to 9:30 PM in Tier 3 and 4 cities). Up to 10 brands share it; each 30-second ad plays 60 times an evening.</p></div>
+          <div className="step"><p className="eyebrow">Any evening</p><h2>Or go <em>Dedicated.</em></h2><p>Only your ad on the 3D display, for a run of days or a single day for a birthday, anniversary or promotion.</p></div>
         </div>
         <div className="clock" aria-hidden="true"><small>Vehicle time</small><span id="clock">09:00</span></div>
         <div className="truck-holder" id="d2nTruck" aria-hidden="true" />

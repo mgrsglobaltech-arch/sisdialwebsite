@@ -37,7 +37,7 @@ export function LazyVideo({ src, poster, label, className, onTime }: { src: stri
   );
 }
 
-/** Real hologram backpack campaigns in Hyderabad's streets, as a vertical reel over a blurred copy of itself. */
+/** Real 3D backpack campaigns in Hyderabad's streets, as a vertical reel over a blurred copy of itself. */
 export function BackpackStage() {
   const [label, setLabel] = useState(REEL[0].label);
   const onTime = (t: number) => {
@@ -48,7 +48,7 @@ export function BackpackStage() {
     <div className="bp-stage bp-real rv">
       <div className="bp-amb" aria-hidden="true" />
       <div className="bp-reel">
-        <LazyVideo src="/campaigns/bp-reel.mp4" poster="/campaigns/bp-reel-poster.webp" label="Hologram backpack campaigns for CMR Shopping Mall, Wonderla and Valli Silks" onTime={onTime} />
+        <LazyVideo src="/campaigns/bp-reel.mp4" poster="/campaigns/bp-reel-poster.webp" label="3D backpack campaigns for CMR Shopping Mall, Wonderla and Valli Silks" onTime={onTime} />
         <div className="bp-live"><i />Real campaign footage</div>
         <div className="bp-cap" aria-live="off"><small>Client</small><b key={label}>{label}</b></div>
       </div>

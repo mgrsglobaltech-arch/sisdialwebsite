@@ -44,6 +44,8 @@ export const seed: Content = {
       { label: "Head Office", city: "Tirupati", address: "Hathiramji Colony", pincode: "517501", state: "Andhra Pradesh", phones: ["+91 79953 33281", "+91 79953 33282"], lat: 13.620913, lng: 79.419578 },
       { label: "Corporate Office", city: "Hyderabad", address: "Saraswathi Plaza, Srinagar Colony Main Road", pincode: "500073", state: "Telangana", phones: ["+91 79953 33291", "+91 79953 33292"], lat: 17.420368, lng: 78.443569 },
       { label: "Registered Office", city: "Kadapa", address: "1/1167 Yerramukka Palli", pincode: "516004", state: "Andhra Pradesh", phones: ["+91 79953 33283", "+91 79953 33284"], lat: 14.45772, lng: 78.817328 },
+      { label: "Zone Office", city: "Vijayawada", address: "", pincode: "", state: "Andhra Pradesh", phones: [], lat: 16.5062, lng: 80.648, soon: true },
+      { label: "Zone Office", city: "Visakhapatnam", address: "", pincode: "", state: "Andhra Pradesh", phones: [], lat: 17.6868, lng: 83.2185, soon: true },
     ],
     social: {
       facebook: "https://www.facebook.com/sisdialprivatelimited",
@@ -84,16 +86,16 @@ export const seed: Content = {
   ],
 
   packages: [
-    { key: "static", order: 1, name: "Static Banner", word: "DAYTIME", slot: "Daytime · printed banner",
-      description: "One client's banner on the vehicle, on its routes all day.", durations: ["25 days only"],
+    { key: "static", order: 1, name: "Static Banner", word: "DAYTIME", slot: "Daytime · 3 hours",
+      description: "One client's printed banner on the vehicle for 3 hours a day, at times you choose (for example 9 AM–12 PM or 10 AM–1 PM). Removable 3 ft × 5 ft banners on three sides of the vehicle's frame.", durations: ["25 days only", "3 hours a day"],
       pricing: { kind: "fixed", amount: null, label: "for 25 days" }, extras: null, accent: "#F2C14E", background: "#16120A" },
-    { key: "multi", order: 2, name: "Multi-Ads", word: "SHARED", slot: "Evening · LED hologram",
-      description: "Up to 10 brands share the LED hologram. Each 30-second ad plays 60 times an evening. Book a 10, 15 or 25-day package, or by the day.", durations: ["10 days", "15 days", "25 days"],
+    { key: "multi", order: 2, name: "Multi-Ads", word: "SHARED", slot: "Evening · 3D display",
+      description: "Up to 10 brands share the 3D display. Each 30-second ad plays 60 times an evening. Book a 10, 15 or 25-day package, or by the day.", durations: ["10 days", "15 days", "25 days"],
       // Package totals to be confirmed by Sisdial; null shows a placeholder.
       pricing: { kind: "perDay", amount: 1000, examples: [{ days: 10, total: null }, { days: 15, total: null }, { days: 25, total: null }] },
       extras: null, note: "₹1,000 a day for shorter bookings. Packages cost less per day.", accent: "#99C353", background: "#0E1409" },
-    { key: "dedicated", order: 3, name: "Dedicated", word: "SOLO", slot: "Evening · LED hologram",
-      description: "Only your ad on the LED hologram, all evening. Book a run of days, or a single day for a birthday, anniversary or promotion on dates the vehicle is free. City prices may vary.", durations: ["Any number of days", "1 day for occasions"],
+    { key: "dedicated", order: 3, name: "Dedicated", word: "SOLO", slot: "Evening · 3D display",
+      description: "Only your ad on the 3D display, all evening. Book a run of days, or a single day for a birthday, anniversary or promotion on dates the vehicle is free. City prices may vary.", durations: ["Any number of days", "1 day for occasions"],
       pricing: { kind: "perDay", amount: 10000, examples: [] }, extras: null, accent: "#FF6FA3", background: "#16080F" },
     { key: "classifieds", order: 4, name: "Classifieds", word: "CLASSIFIEDS", slot: "Evening · shared rotation",
       description: "Bike or car for sale, to-let, rentals, plots and ventures. Plays in the shared rotation.", durations: ["5 + 1 days", "6th day free"],
@@ -136,7 +138,7 @@ export const seed: Content = {
     { name: "WhatsApp marketing", description: "Personal, real-time updates, offers and support on WhatsApp." },
     { name: "Database solutions", description: "Data storage, integration and clean-up, kept accurate and secure." },
     { name: "3D street marketing", description: "Immersive visuals that turn public spaces into brand moments." },
-    { name: "Backpack billboards", description: "3D hologram backpacks worn by promoters in crowded places." },
+    { name: "Backpack billboards", description: "3D backpacks worn by promoters in crowded places." },
   ],
 
   // Real campaigns filmed by the Sisdial team (audio removed). Valli Silks city to confirm.
@@ -147,11 +149,11 @@ export const seed: Content = {
   ],
 
   faqs: [
-    { question: "How much does vehicle advertising cost in Hyderabad and Andhra Pradesh?", answer: "Multi-Ads on our LED hologram vehicles cost ₹1,000 per vehicle per day, and the 10, 15 and 25-day packages cost less per day. A Dedicated (solo) evening starts at ₹10,000 per vehicle per day, and you can book a single day for a birthday, anniversary or promotion. Prices exclude 18% GST and can vary by city." },
-    { question: "What time do the vehicles run?", answer: "By day the vehicle carries a printed static banner. In the evening the banner comes off and the LED hologram runs: 5 PM to 10 PM in Tier 1 and Tier 2 cities, and 4:30 PM to 9:30 PM in Tier 3 and Tier 4 cities." },
+    { question: "How much does vehicle advertising cost in Hyderabad and Andhra Pradesh?", answer: "Multi-Ads on our 3D branding vehicles cost ₹1,000 per vehicle per day, and the 10, 15 and 25-day packages cost less per day. A Dedicated (solo) evening starts at ₹10,000 per vehicle per day, and you can book a single day for a birthday, anniversary or promotion. Prices exclude 18% GST and can vary by city." },
+    { question: "What time do the vehicles run?", answer: "By day, the Static Banner runs for 3 hours at times you choose, for example 9 AM to 12 PM or 10 AM to 1 PM: a removable 3 ft × 5 ft printed banner on three sides of the vehicle's frame. In the evening the banner comes off and the 3D display runs: 5 PM to 10 PM in Tier 1 and Tier 2 cities, and 4:30 PM to 9:30 PM in Tier 3 and Tier 4 cities." },
     { question: "Which cities do Sisdial ad vehicles cover?", answer: "Today we run in Visakhapatnam, Tirupati, Kodad and Hyderabad. Vijayawada, Kadapa, Warangal, Nellore, Guntur, Rajahmundry and Kurnool are coming next." },
     { question: "How do I know my ad actually ran?", answer: "Every day the driver records a video of each ad on the vehicle, stamped with the date, time and GPS location, and you get yours in the Sisdial app and on WhatsApp. Videos stay in the app for 30 days and are then deleted automatically, so save any you want to keep." },
-    { question: "What is hologram backpack advertising?", answer: "A promoter walks through crowded areas wearing a 2 × 2 ft transparent case with a 3D hologram fan that shows your logo or offer floating in the air. It costs ₹2,000 per device per day. Book at least 3 days before your campaign: we arrange trained promoters and equipment in any city in Andhra Pradesh and Telangana, including Nellore, Ongole and Kakinada." },
+    { question: "What is 3D backpack advertising?", answer: "A promoter walks through crowded areas wearing a 2 × 2 ft transparent case with a 3D hologram fan that shows your logo or offer floating in the air. It costs ₹2,000 per device per day. Book at least 3 days before your campaign: we arrange trained promoters and equipment in any city in Andhra Pradesh and Telangana, including Nellore, Ongole and Kakinada." },
     { question: "Can I own a Sisdial vehicle as a franchise?", answer: "Yes. We offer three models: FOFO (franchise owned, franchise operated), FOCO (franchise owned, company operated) and FICO (franchise invested, company operated)." },
     { question: "What happens if I cancel or a vehicle breaks down?", answer: "There are no cash refunds. Cancelled amounts go to your Sisdial wallet, valid for 3 months on any ad in any city. If a vehicle breaks down, that day is not counted: you pick a replacement day or take a wallet credit." },
   ],
@@ -175,7 +177,7 @@ export const seed: Content = {
       sections: [
         { heading: "Bookings", body: ["A booking is confirmed when payment is received, from your payment method or your Sisdial wallet.", "Prices shown exclude 18% GST and can vary by city. The price on your confirmation is the price you pay."] },
         { heading: "Your ads", body: ["You are responsible for the content of your ad and must hold the rights to every logo, image, video and claim in it.", "We may refuse or remove ads that are unlawful, misleading, offensive or against local rules, and will tell you why.", "Ads must follow the screen sizes and formats shown in the app. We can design your ad for you on request."] },
-        { heading: "Running your campaign", body: ["Vehicles follow the routes and areas listed for them. Exact paths can change with traffic, police instructions or road conditions.", "Multi-Ads plays each 30-second ad 60 times a day in a shared rotation of up to 10 brands. Dedicated shows only your ad.", "Evening ads run from 5 PM to 10 PM in Tier 1 and Tier 2 cities and from 4:30 PM to 9:30 PM in Tier 3 and Tier 4 cities. By day the vehicle carries a printed banner.", "We send a daily proof-of-play video for each ad, stamped with date, time, GPS location and vehicle ID. Videos and reports are kept for 30 days.", "Hologram backpack campaigns must be booked at least 3 days before they start."] },
+        { heading: "Running your campaign", body: ["Vehicles follow the routes and areas listed for them. Exact paths can change with traffic, police instructions or road conditions.", "Multi-Ads plays each 30-second ad 60 times a day in a shared rotation of up to 10 brands. Dedicated shows only your ad.", "Evening ads run from 5 PM to 10 PM in Tier 1 and Tier 2 cities and from 4:30 PM to 9:30 PM in Tier 3 and Tier 4 cities. Static Banners run for 3 hours a day, at times agreed when you book.", "We send a daily proof-of-play video for each ad, stamped with date, time, GPS location and vehicle ID. Videos and reports are kept for 30 days.", "Hologram backpack campaigns must be booked at least 3 days before they start."] },
         { heading: "Breakdowns and cancellations", body: ["If a vehicle breaks down, that day is not counted. You choose a replacement day or a wallet credit.", "Cancellations are handled as set out in our refund policy."] },
         { heading: "Liability", body: ["Our liability for any booking is limited to the amount you paid for it."] },
         { heading: "Law", body: ["These terms are governed by the laws of India. Courts in Kadapa, Andhra Pradesh have jurisdiction."] },

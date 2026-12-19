@@ -91,7 +91,7 @@ export function Packages({ content, headingLevel = 2 }: { content: Content; head
           onPointerDown={e => (sx.current = e.clientX)}
           onPointerUp={e => { if (sx.current === null) return; const d = e.clientX - sx.current; if (Math.abs(d) > 40) go(idx + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); sx.current = null; }}>
           <div className="bigscreen" id="bigscreen" aria-hidden="true">
-            <div className={"bs bs-banner" + (p.key === "static" ? " active" : "")}><small>DAYTIME · PRINTED BANNER</small><b>Your banner.<br />All day long.</b></div>
+            <div className={"bs bs-banner" + (p.key === "static" ? " active" : "")}><small>DAYTIME · 3 FT × 5 FT BANNER</small><b>Your banner.<br />3 hours a day.</b></div>
             <div className={"bs bs-multi" + (p.key === "multi" ? " active" : "")}>
               {logos.map((c, i) => <i key={c.name} className={"lg" + (tile === i ? " on" : "")}><img src={c.logo.src} alt="" loading="lazy" /></i>)}
               <i className={"you" + (tile === 9 ? " on" : "")}>Your<br />ad</i>

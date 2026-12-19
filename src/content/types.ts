@@ -14,6 +14,8 @@ export type Office = {
   phones: string[];
   lat: number;
   lng: number;
+  /** Not open yet: shown as "Coming soon", without address or phones. */
+  soon?: boolean;
 };
 
 export type SiteSettings = {
@@ -36,7 +38,9 @@ export type SiteSettings = {
 export type Stop = { name: string; lat: number; lng: number };
 /** Franchise model of the vehicle on this route. */
 export type FranchiseCode = "FOFO" | "FOCO" | "FICO";
-export type Route = { name: string; areas: string | null; stops?: Stop[] | null; model?: FranchiseCode | null };
+/** A booked period on a vehicle (YYYY-MM-DD, inclusive). Shared bookings use some of the 10 evening slots; solo takes the whole evening. */
+export type Booking = { from: string; to: string; type: "shared" | "solo"; slots?: number | null };
+export type Route = { name: string; areas: string | null; stops?: Stop[] | null; model?: FranchiseCode | null; booked?: Booking[] | null };
 
 export type City = {
   slug: string;
@@ -54,7 +58,7 @@ export type Package = {
   key: "static" | "multi" | "dedicated" | "classifieds";
   name: string;
   word: string; // big background word in the slider
-  slot: string; // "Evening · LED hologram"
+  slot: string; // "Evening · 3D display"
   description: string;
   durations: string[];
   pricing:
@@ -94,7 +98,7 @@ export type Client = {
   logo: Img;
   link: string | null;
   order: number;
-  /** Show this client's logo as an ad on the LED hologram trucks and 3D hologram backpacks. */
+  /** Show this client's logo as an ad on the 3D branding vehicles and 3D backpacks. */
   onScreens: boolean;
   /** Screen background behind the logo, and the light it throws (CSS colours). */
   screenBackground: string;

@@ -19,9 +19,11 @@ const FOOT_VIEW = (() => {
 export function Footer({ content }: { content: Content }) {
   const { settings: s, cities, clients } = content;
   const offices = s.offices.map(o => ({ ...o, p: project(o.lat, o.lng) }));
+  const open = offices.filter(o => !o.soon), soon = offices.filter(o => o.soon);
   const u = FOOT_VIEW.w / 420;
-  const arcs = offices.map((o, i) => {
-    const n = offices[(i + 1) % offices.length], [x1, y1] = o.p, [x2, y2] = n.p;
+  // Route arcs link the open offices only.
+  const arcs = open.map((o, i) => {
+    const n = open[(i + 1) % open.length], [x1, y1] = o.p, [x2, y2] = n.p;
     return `M${x1} ${y1}Q${(x1 + x2) / 2 + (y2 - y1) * 0.35} ${(y1 + y2) / 2 - (x2 - x1) * 0.35} ${x2} ${y2}`;
   });
   const logos = clients.filter(c => c.kind === "brand");
@@ -49,7 +51,7 @@ export function Footer({ content }: { content: Content }) {
       </div>
       <div className="wrap">
         <div className="foot-net">
-          <svg className="foot-map rv" viewBox={`${FOOT_VIEW.x} ${FOOT_VIEW.y} ${FOOT_VIEW.w} ${FOOT_VIEW.h}`} role="img" aria-label="Sisdial offices in Tirupati, Hyderabad and Kadapa">
+          <svg className="foot-map rv" viewBox={`${FOOT_VIEW.x} ${FOOT_VIEW.y} ${FOOT_VIEW.w} ${FOOT_VIEW.h}`} role="img" aria-label={`Sisdial offices in ${open.map(o => o.city).join(", ")}; zone offices coming soon in ${soon.map(o => o.city).join(" and ")}`}>
             <path d={TS} className="fm-st" vectorEffect="non-scaling-stroke" />
             <path d={AP} className="fm-st" vectorEffect="non-scaling-stroke" />
             {cities.filter(c => c.live).map(c => { const [x, y] = project(c.lat, c.lng); return <circle key={c.slug} cx={x} cy={y} r={u * 3.2} className="fm-city" />; })}
@@ -60,15 +62,15 @@ export function Footer({ content }: { content: Content }) {
               </g>
             ))}
             {offices.map((o, i) => (
-              <g key={o.label} className="opin" data-i={i} transform={`translate(${o.p[0]} ${o.p[1]}) scale(${u})`}>
-                <circle r="16" className="ring" /><circle r="7" className="dot" />
+              <g key={o.city} className={"opin" + (o.soon ? " soon" : "")} data-i={i} transform={`translate(${o.p[0]} ${o.p[1]}) scale(${u})`}>
+                {o.soon ? <circle r="9" className="ring-soon" /> : <><circle r="16" className="ring" /><circle r="7" className="dot" /></>}
                 <text x={o.p[0] > FOOT_VIEW.x + FOOT_VIEW.w * 0.55 ? -14 : 14} y="-12" textAnchor={o.p[0] > FOOT_VIEW.x + FOOT_VIEW.w * 0.55 ? "end" : "start"}>{o.city}</text>
               </g>
             ))}
           </svg>
           <div className="offices">
-            {offices.map((o, i) => (
-              <div key={o.label} className="office rv" data-i={i}>
+            {open.map((o, i) => (
+              <div key={o.city} className="office rv" data-i={i}>
                 <span className="oi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg></span>
                 <div>
                   <small>{o.label}</small><b>{o.city}</b>
@@ -78,6 +80,11 @@ export function Footer({ content }: { content: Content }) {
                 </div>
               </div>
             ))}
+            {soon.length > 0 && (
+              <div className="office-soon rv">
+                {soon.map(o => <div key={o.city} className="office small"><div><small>{o.label}</small><b>{o.city}</b><span className="soon-tag">Coming soon</span></div></div>)}
+              </div>
+            )}
           </div>
         </div>
         <div className="areas">
@@ -86,7 +93,7 @@ export function Footer({ content }: { content: Content }) {
             <nav aria-label="Vehicle advertising cities">{cities.map(c => <Link key={c.slug} href="/#locations" className={"chip" + (c.live ? " live" : "")}><i aria-hidden="true" />{c.name}{c.live && <span className="sr-only"> (live)</span>}</Link>)}</nav>
           </div>
           <div className="rv">
-            <small>Hologram backpack advertising in</small>
+            <small>3D backpack advertising in</small>
             <nav aria-label="Backpack advertising cities">{["Hyderabad", "Visakhapatnam", "Vijayawada", "Tirupati", "Nellore", "Ongole", "Kakinada", "Any city on request"].map(c => <Link key={c} href="/#backpacks" className="chip holo-chip"><i aria-hidden="true" />{c}</Link>)}</nav>
           </div>
           <div className="rv">

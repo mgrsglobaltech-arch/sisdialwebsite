@@ -7,7 +7,7 @@ import { Split } from "@/components/Split";
 
 export const metadata: Metadata = {
   title: "About Sisdial",
-  description: "Sisdial Private Limited runs LED hologram ad vehicles and 3D hologram backpack billboards across Andhra Pradesh and Telangana, from Tirupati, Hyderabad and Kadapa.",
+  description: "Sisdial Private Limited runs 3D branding vehicles and 3D backpack billboards across Andhra Pradesh and Telangana, from Tirupati, Hyderabad and Kadapa.",
   alternates: { canonical: "/about" },
 };
 
@@ -18,7 +18,7 @@ export default async function AboutPage() {
     <>
       <PageHero eyebrow="About Sisdial" crumbs={[{ name: "About", path: "/about" }]}
         title={<>Moving billboards for <em>Andhra &amp; Telangana.</em></>}
-        lede={<>Sisdial Private Limited puts brands in front of the whole city: LED hologram vehicles by evening, printed banners by day, and 3D hologram backpacks in the crowd. {s.visionStatement ?? <Ph>VISION STATEMENT</Ph>}</>} />
+        lede={<>Sisdial Private Limited puts brands in front of the whole city: 3D branding vehicles with printed banners by day and a 3D display by evening, and 3D backpacks in the crowd. {s.visionStatement ?? <Ph>VISION STATEMENT</Ph>}</>} />
       <Band>
         <div className="cards3 rv">
           <div className="card-l"><p className="eyebrow">Live now</p><h2 style={{ fontSize: "2.4rem" }}>{s.stats.vehicles} vehicles</h2><p>In {live.map(c => c.name).join(", ")}.</p></div>
@@ -35,10 +35,15 @@ export default async function AboutPage() {
         <p className="eyebrow rv">Offices</p>
         <Split>Where to <em>find us.</em></Split>
         <div className="cards3 rv">
-          {s.offices.map(o => (
-            <div className="card-l" key={o.label}><p className="eyebrow">{o.label}</p><h3>{o.city}</h3><p>{o.address}, {o.city}, {o.state} {o.pincode}</p><p style={{ marginTop: 8 }}>{o.phones.map(p => <a key={p} href={`tel:${p.replace(/\s/g, "")}`} style={{ display: "block", fontWeight: 600, color: "var(--ink)" }}>{p}</a>)}</p></div>
+          {s.offices.filter(o => !o.soon).map(o => (
+            <div className="card-l" key={o.city}><p className="eyebrow">{o.label}</p><h3>{o.city}</h3><p>{o.address}, {o.city}, {o.state} {o.pincode}</p><p style={{ marginTop: 8 }}>{o.phones.map(p => <a key={p} href={`tel:${p.replace(/\s/g, "")}`} style={{ display: "block", fontWeight: 600, color: "var(--ink)" }}>{p}</a>)}</p></div>
           ))}
         </div>
+        {s.offices.some(o => o.soon) && (
+          <div className="zone-row rv">
+            {s.offices.filter(o => o.soon).map(o => <div className="card-l zone" key={o.city}><p className="eyebrow">{o.label}</p><h3>{o.city}</h3><p className="soon-tag">Coming soon</p></div>)}
+          </div>
+        )}
         <p className="rv" style={{ marginTop: 28 }}><Link href="/contact" className="btn btn-ink">Contact us <span className="arr">→</span></Link></p>
       </Band>
     </>
