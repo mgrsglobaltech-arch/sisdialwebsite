@@ -62,7 +62,7 @@ export default async function FranchisePage() {
       </Band>
       <Band>
         <p className="eyebrow rv">Our partners</p>
-        <Split>Franchisees <em>on the road.</em></Split>
+        <Split>Franchisees <em>already with us.</em></Split>
         <div className="cards3 rv">
           {partners.length ? partners.map(p => (
             <div className="card-l" key={p.name}>

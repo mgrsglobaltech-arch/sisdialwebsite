@@ -5,14 +5,13 @@ import { withMotion } from "@/lib/motion";
 import type { Content } from "@/content/types";
 import { inr, plural } from "@/lib/format";
 import { TONES, walkerHTML } from "@/lib/scene/walker";
+import { LANES, streetHTML } from "@/lib/scene/street";
 import { esc, reducedMotion } from "@/lib/scene/util";
 import { whenNear } from "@/lib/scene/when-near";
 import { Split } from "@/components/Split";
 
 const MARK = '<svg class="logo" viewBox="0 0 100 112"><use href="#sisdial-mark"/></svg>';
-const SPOTS = [{ l: "2%", w: "27%", d: "-.4s", dim: true }, { l: "71%", w: "27%", d: "-.8s", dim: true }, { l: "31%", w: "38%", d: "0s", dim: false }];
-
-/** Three promoters walking with hologram backpacks that cycle through the Sisdial mark and client logos. */
+/** Promoters walking down a night market street with hologram backpacks that cycle through the Sisdial mark and client logos. */
 export function BackpackStage({ content }: { content: Content }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -23,28 +22,41 @@ export function BackpackStage({ content }: { content: Content }) {
     const items = [{ c: "#99C353", h: MARK }, ...clients.slice(0, 3).map(c => ({ c: c.glow, h: `<img class="clogo" src="${esc(c.logo.src)}" alt="">` })),
       { c: "#99C353", h: MARK }, ...clients.slice(3).map(c => ({ c: c.glow, h: `<img class="clogo" src="${esc(c.logo.src)}" alt="">` }))];
     const timers: ReturnType<typeof setInterval>[] = [];
-    const walkers = SPOTS.map((s, k) => {
+    const street = document.createElement("div");
+    street.className = "street" + (reduce ? " still" : "");
+    street.innerHTML = streetHTML();
+    stage.prepend(street);
+    const world = street.querySelector<HTMLElement>(".world")!;
+    const walkers = LANES.map((lane, k) => {
+      const lanes = document.createElement("div");
+      lanes.className = `bp-lane drift-${lane.drift}`;
+      lanes.style.cssText = `left:${lane.left}cqw;--z:${lane.z}cqw;animation-delay:${lane.delay}s`;
       const w = document.createElement("div");
-      w.className = "walker"; w.style.cssText = `left:${s.l};width:${s.w};animation-delay:${s.d};z-index:${k}`;
-      w.innerHTML = walkerHTML(k, TONES[k]); stage.appendChild(w);
-      if (s.dim) w.style.filter = "brightness(.8)";
-      w.querySelectorAll<HTMLElement>(".leg,.arm").forEach(x => (x.style.animationDelay = s.d));
+      const d = `${(-k * 0.37).toFixed(2)}s`;
+      w.className = "walker"; w.style.animationDelay = d;
+      w.innerHTML = walkerHTML(k, TONES[k % TONES.length]);
+      w.querySelectorAll<HTMLElement>(".leg,.arm").forEach(x => (x.style.animationDelay = d));
+      lanes.appendChild(w); world.appendChild(lanes);
       const img = w.querySelector<HTMLElement>(".img")!;
       img.innerHTML = items.map(it => `<div class="item" style="--c:${it.c}">${it.h}</div>`).join("") + "<i></i><i></i><i></i><i></i><i></i>";
-      const els = [...img.querySelectorAll<HTMLElement>(".item")]; let i = k;
+      const els = [...img.querySelectorAll<HTMLElement>(".item")]; let i = k * 2;
       const show = () => {
         els.forEach(x => x.classList.remove("on")); els[i % els.length].classList.add("on");
         w.style.setProperty("--c", items[i % items.length].c); i++;
       };
       show(); if (!reduce) timers.push(setInterval(show, 2800 + k * 350));
-      return w;
+      return lanes;
     });
-    return () => { timers.forEach(clearInterval); walkers.forEach(w => w.remove()); };
+    // Animations only run while the street is on screen.
+    const io = new IntersectionObserver(([e]) => street.classList.toggle("paused", !e.isIntersecting));
+    io.observe(stage);
+    return () => { io.disconnect(); timers.forEach(clearInterval); walkers.forEach(w => w.remove()); street.remove(); };
     });
   }, [content.clients]);
   return (
     <div className="bp-stage rv" ref={ref} aria-hidden="true">
       <div className="bp-spec"><span>3D hologram fan</span><span>2 × 2 ft transparent case</span><span>Worn as a backpack</span></div>
+      <div className="bp-place"><i />Laad Bazaar, Hyderabad · by night</div>
     </div>
   );
 }

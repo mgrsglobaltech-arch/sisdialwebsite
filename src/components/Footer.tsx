@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import type { Content } from "@/content/types";
 import { Split } from "@/components/Split";
+import { AP, TS, project } from "@/lib/geo/india";
 
 async function Year() {
   "use cache";
@@ -9,39 +10,96 @@ async function Year() {
   return <>{new Date().getFullYear()}</>;
 }
 
+/** Office map frame: Andhra Pradesh & Telangana, with a little margin. */
+const FOOT_VIEW = (() => {
+  const [x1, y1] = project(20.1, 76.4), [x2, y2] = project(12.4, 85);
+  return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+})();
+
 export function Footer({ content }: { content: Content }) {
-  const { settings: s, cities } = content;
+  const { settings: s, cities, clients } = content;
+  const offices = s.offices.map(o => ({ ...o, p: project(o.lat, o.lng) }));
+  const u = FOOT_VIEW.w / 420;
+  const arcs = offices.map((o, i) => {
+    const n = offices[(i + 1) % offices.length], [x1, y1] = o.p, [x2, y2] = n.p;
+    return `M${x1} ${y1}Q${(x1 + x2) / 2 + (y2 - y1) * 0.35} ${(y1 + y2) / 2 - (x2 - x1) * 0.35} ${x2} ${y2}`;
+  });
+  const logos = clients.filter(c => c.kind === "brand");
+  const row = (list: typeof logos) => list.map(c => <li key={c.name}><img src={c.logo.src} alt={c.name} width={c.logo.width} height={c.logo.height} loading="lazy" decoding="async" /></li>);
   return (
     <footer className="foot" id="footer">
+      <div className="foot-aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="wrap">
         <div className="cta">
-          <Split>Let&rsquo;s put your brand <em>on the road.</em></Split>
-          <div className="rv" style={{ display: "grid", gap: 10 }}>
-            <a className="btn btn-green" href={`tel:${s.phone.tel}`}>Call {s.phone.display}</a>
-            <a className="btn btn-ghost" href={`mailto:${s.emails.sales}`}>{s.emails.sales}</a>
+          <div>
+            <p className="eyebrow rv">Ready when you are</p>
+            <Split>Let&rsquo;s make your brand <em>the talk of the town.</em></Split>
+          </div>
+          <div className="cta-actions rv">
+            <Link className="btn btn-green" href="/contact">Book an ad <span aria-hidden="true">→</span></Link>
+            <a className="btn btn-ghost" href={`tel:${s.phone.tel}`}>Call {s.phone.display}</a>
+            <a className="btn btn-ghost" href={`https://wa.me/${s.whatsapp.number}`} rel="noopener">WhatsApp us</a>
+            <a className="cta-mail" href={`mailto:${s.emails.sales}`}>{s.emails.sales}</a>
           </div>
         </div>
-        <div className="offices">
-          {s.offices.map(o => (
-            <div key={o.label}>
-              <small>{o.label}</small><b>{o.city}</b>
-              <p>{o.address}, {o.city}, {o.state} {o.pincode}<br />{o.phones.join(" · ")}</p>
-            </div>
-          ))}
+      </div>
+      <div className="logo-river">
+        <p className="sr-only">Brands that advertise with Sisdial</p>
+        <ul className="lr-row">{row(logos)}{row(logos).map(e => <li key={"d" + e.key} aria-hidden="true">{e.props.children}</li>)}</ul>
+        <ul className="lr-row rev" aria-hidden="true">{row([...logos].reverse())}{row([...logos].reverse())}</ul>
+      </div>
+      <div className="wrap">
+        <div className="foot-net">
+          <svg className="foot-map rv" viewBox={`${FOOT_VIEW.x} ${FOOT_VIEW.y} ${FOOT_VIEW.w} ${FOOT_VIEW.h}`} role="img" aria-label="Sisdial offices in Tirupati, Hyderabad and Kadapa">
+            <path d={TS} className="fm-st" vectorEffect="non-scaling-stroke" />
+            <path d={AP} className="fm-st" vectorEffect="non-scaling-stroke" />
+            {cities.filter(c => c.live).map(c => { const [x, y] = project(c.lat, c.lng); return <circle key={c.slug} cx={x} cy={y} r={u * 3.2} className="fm-city" />; })}
+            {arcs.map((d, i) => (
+              <g key={i}>
+                <path id={`farc${i}`} d={d} className="fm-arc" vectorEffect="non-scaling-stroke" />
+                <circle r={u * 4} className="fm-car"><animateMotion dur={`${5 + i}s`} repeatCount="indefinite" begin={`${-i * 1.7}s`}><mpath href={`#farc${i}`} /></animateMotion></circle>
+              </g>
+            ))}
+            {offices.map((o, i) => (
+              <g key={o.label} className="opin" data-i={i} transform={`translate(${o.p[0]} ${o.p[1]}) scale(${u})`}>
+                <circle r="16" className="ring" /><circle r="7" className="dot" />
+                <text x={o.p[0] > FOOT_VIEW.x + FOOT_VIEW.w * 0.55 ? -14 : 14} y="-12" textAnchor={o.p[0] > FOOT_VIEW.x + FOOT_VIEW.w * 0.55 ? "end" : "start"}>{o.city}</text>
+              </g>
+            ))}
+          </svg>
+          <div className="offices">
+            {offices.map((o, i) => (
+              <div key={o.label} className="office rv" data-i={i}>
+                <span className="oi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg></span>
+                <div>
+                  <small>{o.label}</small><b>{o.city}</b>
+                  <p>{o.address}, {o.city}, {o.state} {o.pincode}</p>
+                  <p className="tel">{o.phones.map((ph, j) => <a key={ph} href={`tel:${ph.replace(/\s/g, "")}`}>{j > 0 && " · "}{ph}</a>)}</p>
+                  <a className="dir" href={`https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`} rel="noopener" target="_blank">Get directions →</a>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
         <div className="areas">
-          <small>Vehicle advertising in</small>
-          <nav aria-label="Vehicle advertising cities">{cities.map(c => <Link key={c.slug} href="/#locations">{c.name}</Link>)}</nav>
-          <small style={{ marginTop: 14 }}>Hologram backpack advertising in</small>
-          <nav aria-label="Backpack advertising cities">{["Hyderabad", "Visakhapatnam", "Vijayawada", "Tirupati"].map(c => <Link key={c} href="/#backpacks">{c}</Link>)}</nav>
-          <small style={{ marginTop: 14 }}>Sisdial</small>
-          <nav aria-label="Pages">
-            <Link href="/about">About</Link><Link href="/packages">Packages</Link><Link href="/franchise">Franchise</Link>
-            <Link href="/partners">Influencers &amp; partners</Link><Link href="/clients">Clients</Link><Link href="/apps">Apps</Link><Link href="/contact">Contact</Link>
-          </nav>
+          <div className="rv">
+            <small>Vehicle advertising in</small>
+            <nav aria-label="Vehicle advertising cities">{cities.map(c => <Link key={c.slug} href="/#locations" className={"chip" + (c.live ? " live" : "")}><i aria-hidden="true" />{c.name}{c.live && <span className="sr-only"> (live)</span>}</Link>)}</nav>
+          </div>
+          <div className="rv">
+            <small>Hologram backpack advertising in</small>
+            <nav aria-label="Backpack advertising cities">{["Hyderabad", "Visakhapatnam", "Vijayawada", "Tirupati"].map(c => <Link key={c} href="/#backpacks" className="chip holo-chip"><i aria-hidden="true" />{c}</Link>)}</nav>
+          </div>
+          <div className="rv">
+            <small>Sisdial</small>
+            <nav aria-label="Pages" className="pages">
+              <Link href="/about">About</Link><Link href="/packages">Packages</Link><Link href="/franchise">Franchise</Link>
+              <Link href="/partners">Influencers &amp; partners</Link><Link href="/clients">Clients</Link><Link href="/apps">Apps</Link><Link href="/contact">Contact</Link>
+            </nav>
+          </div>
         </div>
         <div className="base">
-          <span>© <Year /> Sisdial Private Limited · Moving billboards across Andhra Pradesh &amp; Telangana</span>
+          <span><Brandmark /> © <Year /> Sisdial Private Limited · Moving billboards across Andhra Pradesh &amp; Telangana</span>
           <nav aria-label="Social and legal">
             <a href={s.social.facebook} rel="noopener">Facebook</a><a href={s.social.instagram} rel="noopener">Instagram</a><a href={s.social.youtube} rel="noopener">YouTube</a>
             <Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link>
@@ -50,6 +108,10 @@ export function Footer({ content }: { content: Content }) {
       </div>
     </footer>
   );
+}
+
+function Brandmark() {
+  return <svg className="base-mark" viewBox="0 0 100 112" aria-hidden="true"><use href="#sisdial-mark" /></svg>;
 }
 
 export function WhatsApp({ number }: { number: string }) {

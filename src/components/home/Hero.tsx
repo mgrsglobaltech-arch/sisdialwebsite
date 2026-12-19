@@ -30,7 +30,9 @@ export function Hero({ content }: { content: Content }) {
         gsap.to(".bigword", { x: () => -innerWidth * 0.25, ease: "none", scrollTrigger: st });
         gsap.to("#heroTruck", { x: () => innerWidth * 0.35, ease: "none", scrollTrigger: st });
         gsap.to(".hero-copy", { y: -80, opacity: 0.2, ease: "none", scrollTrigger: st });
-        gsap.from("#heroTruck", { x: () => -innerWidth * 1.1, duration: 2.2, ease: "power3.out" });
+        // When the entrance effect is playing, the truck drives in as the curtain opens.
+        const wait = document.documentElement.classList.contains("intro-play") ? Math.max(0, 1.5 - performance.now() / 1000) : 0;
+        gsap.from("#heroTruck", { x: () => -innerWidth * 1.1, duration: 2.2, delay: wait, ease: "power3.out" });
       }, sec);
       let move: ((e: PointerEvent) => void) | null = null;
       if (!reduce && finePointer()) {
@@ -69,7 +71,7 @@ export function Hero({ content }: { content: Content }) {
       <div className="hero-truck" id="heroTruck" aria-hidden="true" dangerouslySetInnerHTML={{ __html: truckHTML("hero", screenAds(content.clients)) }} />
       <div className="wet" aria-hidden="true" />
       <div className="hero-stats">
-        <div className="stat"><b data-count={stats.vehicles} data-dur="1.6">{stats.vehicles}</b><span>vehicles on the road</span></div>
+        <div className="stat"><b data-count={stats.vehicles} data-dur="1.6">{stats.vehicles}</b><span>vehicles live now</span></div>
         <div className="stat"><b data-count={stats.cities}>{stats.cities}</b><span>cities live</span></div>
         <div className="stat"><b data-count={stats.arriving} data-prefix="+">+{stats.arriving}</b><span>{stats.arrivingLabel}</span></div>
       </div>

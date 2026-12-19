@@ -17,10 +17,11 @@ export type TruckApi = {
 
 const SOLO: ScreenAd = { kind: "text", cls: "s-sale solo", small: "Only your ad", strong: "All evening.", p: "Your brand, every minute", glow: "#FF6FA3" };
 
-function slideHTML(a: ScreenAd, tag: string) {
+/** One screen slide. Opacity and background share one style attribute (a second one would be ignored). */
+function slideHTML(a: ScreenAd, tag: string, opacity: string) {
   return a.kind === "logo"
-    ? `<div class="slide s-logo${a.dark ? " dark" : ""}" style="background:${esc(a.background)}"><span class="tag">${tag}</span><img src="${esc(a.src)}" alt="${esc(a.name)}" decoding="async" fetchpriority="low"><p>Client campaign · ${esc(a.label)}</p></div>`
-    : `<div class="slide ${a.cls}"><span class="tag">${tag}</span><small>${a.small}</small><strong>${a.strong}</strong><p>${a.p}</p></div>`;
+    ? `<div class="slide s-logo${a.dark ? " dark" : ""}" style="opacity:${opacity};background:${esc(a.background)}"><span class="tag">${tag}</span><img src="${esc(a.src)}" alt="${esc(a.name)}" decoding="async" fetchpriority="low"><p>Client campaign · ${esc(a.label)}</p></div>`
+    : `<div class="slide ${a.cls}" style="opacity:${opacity}"><span class="tag">${tag}</span><small>${a.small}</small><strong>${a.strong}</strong><p>${a.p}</p></div>`;
 }
 
 let tid = 0;
@@ -44,8 +45,7 @@ const HIDDEN = "0.001";
 /** Full truck markup, safe to render on the server (no DOM access). */
 export function truckHTML(p: string, ads: ScreenAd[], { lights = true, on = true, banner = false } = {}) {
   const all = [...ads, SOLO];
-  const slides = all.map((a, n) => slideHTML(a, n === ads.length ? "DEDICATED" : `AD ${String(n + 1).padStart(2, "0")}/10`)
-    .replace('<div class="slide', `<div style="opacity:${on && n === 0 ? 1 : HIDDEN}" class="slide`)).join("");
+  const slides = all.map((a, n) => slideHTML(a, n === ads.length ? "DEDICATED" : `AD ${String(n + 1).padStart(2, "0")}/10`, on && n === 0 ? "1" : HIDDEN)).join("");
   return `<div class="truck${lights ? " lights" : ""}${on ? " on" : ""}" style="--glow:${on ? all[0].glow : "transparent"}">
   <div class="spill"></div>
   <svg class="body" viewBox="0 0 900 420" aria-hidden="true">

@@ -31,7 +31,9 @@ export type SiteSettings = {
   influencerCommissionPct: number | null;
 };
 
-export type Route = { name: string; areas: string | null };
+/** A named stop on a route, placed on the map when the city is zoomed in. */
+export type Stop = { name: string; lat: number; lng: number };
+export type Route = { name: string; areas: string | null; stops?: Stop[] | null };
 
 export type City = {
   slug: string;

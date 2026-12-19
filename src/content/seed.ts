@@ -64,7 +64,13 @@ export const seed: Content = {
 
   cities: [
     { slug: "visakhapatnam", name: "Visakhapatnam", state: "Andhra Pradesh", tier: 2, lat: 17.6868, lng: 83.2185, vehicles: 2, live: true,
-      routes: [{ name: "Route 1 · Jagadamba", areas: "Jagadamba Jn · Dwaraka Nagar · RTC Complex" }, { name: "Route 2 · RK Beach", areas: "RK Beach · Siripuram · MVP Colony" }] },
+      // Stop positions are approximate locality centres; confirm them with the operations team.
+      routes: [
+        { name: "Route 1 · Jagadamba", areas: "Jagadamba Jn · Dwaraka Nagar · RTC Complex",
+          stops: [{ name: "Jagadamba Jn", lat: 17.7109, lng: 83.2999 }, { name: "Dwaraka Nagar", lat: 17.7287, lng: 83.3082 }, { name: "RTC Complex", lat: 17.7256, lng: 83.3046 }] },
+        { name: "Route 2 · RK Beach", areas: "RK Beach · Siripuram · MVP Colony",
+          stops: [{ name: "RK Beach", lat: 17.7142, lng: 83.3229 }, { name: "Siripuram", lat: 17.7206, lng: 83.3168 }, { name: "MVP Colony", lat: 17.7417, lng: 83.3338 }] },
+      ] },
     { slug: "tirupati", name: "Tirupati", state: "Andhra Pradesh", tier: 2, lat: 13.6288, lng: 79.4192, vehicles: 1, live: true, routes: [{ name: "Route 1", areas: null }] },
     { slug: "kodad", name: "Kodad", state: "Telangana", tier: 2, lat: 16.9978, lng: 79.9653, vehicles: 1, live: true, routes: [{ name: "Route 1", areas: "Suryapet district" }] },
     { slug: "hyderabad", name: "Hyderabad", state: "Telangana", tier: 1, lat: 17.385, lng: 78.4867, vehicles: 1, live: true, routes: [{ name: "Route 1", areas: null }] },

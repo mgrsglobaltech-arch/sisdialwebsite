@@ -60,7 +60,7 @@ export default async function PackagesPage() {
         <div className="cards3 rv">
           <div className="card-l"><h3>Wallet, not refunds</h3><p>Cancelled bookings go to your Sisdial wallet, valid for 3 months on any ad, in any city.</p></div>
           <div className="card-l"><h3>Breakdown days don&rsquo;t count</h3><p>If a vehicle can&rsquo;t run, that day is not counted. Pick a replacement day or take a wallet credit.</p></div>
-          <div className="card-l"><h3>Daily proof</h3><p>A video of your ad on the road, stamped with date, time, GPS location and vehicle ID, every day.</p></div>
+          <div className="card-l"><h3>Daily proof</h3><p>A video of your ad running, stamped with date, time, GPS location and vehicle ID, every day.</p></div>
         </div>
         <p className="rv" style={{ marginTop: 28 }}><Link href="/refund-policy" className="btn btn-ink">Read the refund policy <span className="arr">→</span></Link> <Link href="/contact" className="btn btn-ghost-dark" style={{ marginLeft: 8 }}>Ask for a quote</Link></p>
       </Band>

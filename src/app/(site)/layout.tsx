@@ -4,6 +4,7 @@ import { getContent } from "@/content";
 import { Header } from "@/components/Header";
 import { Footer, WhatsApp } from "@/components/Footer";
 import { Sprite } from "@/components/Sprite";
+import { Intro, INTRO_HEAD } from "@/components/Intro";
 import { SiteEffects } from "@/components/SiteEffects";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd, organizationLd } from "@/lib/seo";
@@ -35,11 +36,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <html lang="en-IN" className={fontVars} suppressHydrationWarning>
       <head>
         {/* Content hidden for reveal animations stays visible when JavaScript is off. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD }} />
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Sprite />
+        <Intro />
         <Header />
         <main id="main">{children}</main>
         <Footer content={content} />

@@ -13,7 +13,9 @@ Content Sisdial still has to supply. Each shows on the site as a yellow [PLACEHO
 - [ ] Vision posters, if any
 - [ ] Franchise partners: photo, name, city, model
 - [ ] Campaign photos and videos for the gallery (vehicles and backpacks)
-- [ ] Route areas for Tirupati and Hyderabad
+- [ ] Route areas for Tirupati and Hyderabad, with a map position for each area (they appear on the zoomed map)
+- [ ] Confirm the map positions of the Visakhapatnam route stops (approximate locality centres for now)
+- [ ] Real photos or videos of hologram backpack promoters in city streets, to replace or sit behind the drawn street scene
 - [ ] Hyderabad office address wording (confirm "Saraswathi Plaza, Srinagar Colony Main Road")
 - [ ] App store links when the three apps launch
 
@@ -22,7 +24,10 @@ Content Sisdial still has to supply. Each shows on the site as a yellow [PLACEHO
 
 ## Accounts and setup
 - [ ] GoDaddy Delegate Access for the developer (never share the password)
-- [ ] Vercel project and environment variables
+- [x] Vercel project `sisdial-website` created; production deployed; www.sisdial.com and sisdial.com added
+- [ ] GoDaddy DNS: point `www` and `@` at Vercel (records in README), keeping email (MX/TXT) records as they are
+- [ ] Vercel environment variables (Resend, Sanity, GA)
+- [ ] Connect the Vercel project to the GitHub repo (needs Vercel's GitHub app on the repo's account)
 - [ ] Resend: verify sisdial.com and set the contact form variables
 - [ ] Sanity project, CORS, webhook and content import (see README)
 - [ ] Google Analytics 4 property and `NEXT_PUBLIC_GA_ID`

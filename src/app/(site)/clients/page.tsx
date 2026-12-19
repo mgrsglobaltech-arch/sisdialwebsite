@@ -19,7 +19,7 @@ export default async function ClientsPage() {
     <>
       <PageHero eyebrow="Our clients" crumbs={[{ name: "Clients", path: "/clients" }]}
         title={<>Brands that ride <em>with Sisdial.</em></>}
-        lede={`${clients.length} brands have taken their ads on the road with us. Vehicle brands shown are campaigns for their local dealers.`} />
+        lede={`${clients.length} brands have taken their ads across the city with us. Vehicle brands shown are campaigns for their local dealers.`} />
       {groups.map(g => (
         <Band key={g.title} style={{ paddingBottom: 0 }}>
           <h2 className="rv" style={{ fontSize: "clamp(1.6rem,3vw,2.4rem)" }}>{g.title}</h2>
