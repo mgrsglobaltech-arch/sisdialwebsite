@@ -46,7 +46,6 @@ export function Footer({ content }: { content: Content }) {
       <div className="logo-river">
         <p className="sr-only">Brands that advertise with Sisdial</p>
         <ul className="lr-row">{row(logos)}{row(logos).map(e => <li key={"d" + e.key} aria-hidden="true">{e.props.children}</li>)}</ul>
-        <ul className="lr-row rev" aria-hidden="true">{row([...logos].reverse())}{row([...logos].reverse())}</ul>
       </div>
       <div className="wrap">
         <div className="foot-net">

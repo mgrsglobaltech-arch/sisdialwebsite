@@ -68,7 +68,8 @@ export function Hero({ content }: { content: Content }) {
       </div>
       <div className="road" aria-hidden="true"><div className="lane" /><div id="trails" /></div>
       <div className="lamps" id="lamps" aria-hidden="true"><div className="track" /></div>
-      <div className="hero-truck" id="heroTruck" aria-hidden="true" dangerouslySetInnerHTML={{ __html: truckHTML("hero", screenAds(content.clients)) }} />
+      {/* The stage fills the space under the buttons, so the truck is sized to fit there and never covers them. */}
+      <div className="hero-stage"><div className="hero-truck" id="heroTruck" aria-hidden="true" dangerouslySetInnerHTML={{ __html: truckHTML("hero", screenAds(content.clients)) }} /></div>
       <div className="wet" aria-hidden="true" />
       <div className="hero-stats">
         <div className="stat"><b data-count={stats.vehicles} data-dur="1.6">{stats.vehicles}</b><span>vehicles live now</span></div>
