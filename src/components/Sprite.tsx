@@ -25,7 +25,7 @@ export function Brand() {
   return (
     <>
       <svg aria-hidden="true"><use href="#sisdial-mark" /></svg>
-      <span className="wm"><b>SIS</b><span>DIAL</span><small>Group</small></span>
+      <span className="wm"><b>SIS</b><span>DIAL</span>{" "}<small>Group</small></span>
     </>
   );
 }

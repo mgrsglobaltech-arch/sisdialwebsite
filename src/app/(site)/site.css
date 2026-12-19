@@ -765,3 +765,4 @@ html.intro-skip .intro-panel.bot{animation-name:panelOutB!important}
 @media (max-width:600px){.bp-stage.bp-real .bp-spec{display:none}.bp-reel{margin-top:0;height:90%}}
 .ig-grid{grid-template-columns:repeat(3,1fr)}@media (max-width:900px){.ig-grid{grid-template-columns:repeat(2,1fr)}}
 .ig-slot.filled{aspect-ratio:4/5}
+@media (max-width:900px){.ig-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,64%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}.ig-slot.filled{scroll-snap-align:start;aspect-ratio:9/16}}

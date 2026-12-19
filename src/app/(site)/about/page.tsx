@@ -21,9 +21,9 @@ export default async function AboutPage() {
         lede={<>Sisdial Private Limited puts brands in front of the whole city: LED screen vehicles by evening, printed banners by day, and 3D hologram backpacks in the crowd. {s.visionStatement ?? <Ph>VISION STATEMENT</Ph>}</>} />
       <Band>
         <div className="cards3 rv">
-          <div className="card-l"><p className="eyebrow">Live now</p><h3 style={{ fontSize: "2.4rem" }}>{s.stats.vehicles} vehicles</h3><p>In {live.map(c => c.name).join(", ")}.</p></div>
-          <div className="card-l"><p className="eyebrow">Arriving</p><h3 style={{ fontSize: "2.4rem" }}>+{s.stats.arriving}</h3><p>{s.networkNote}</p></div>
-          <div className="card-l"><p className="eyebrow">Proof</p><h3 style={{ fontSize: "2.4rem" }}>Every day</h3><p>Video proof of play with date, time and GPS, for every campaign.</p></div>
+          <div className="card-l"><p className="eyebrow">Live now</p><h2 style={{ fontSize: "2.4rem" }}>{s.stats.vehicles} vehicles</h2><p>In {live.map(c => c.name).join(", ")}.</p></div>
+          <div className="card-l"><p className="eyebrow">Arriving</p><h2 style={{ fontSize: "2.4rem" }}>+{s.stats.arriving}</h2><p>{s.networkNote}</p></div>
+          <div className="card-l"><p className="eyebrow">Proof</p><h2 style={{ fontSize: "2.4rem" }}>Every day</h2><p>Video proof of play with date, time and GPS, for every campaign.</p></div>
         </div>
       </Band>
       <Band style={{ paddingTop: 0 }}>

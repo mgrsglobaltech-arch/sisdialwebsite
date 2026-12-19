@@ -24,7 +24,7 @@ export function Header() {
     <>
       <header className={"nav" + (scrolled ? " scrolled" : "")} id="nav">
         <div className="wrap">
-          <Link href="/" className="brand" aria-label="Sisdial Group home" onClick={close}><Brand /></Link>
+          <Link href="/" className="brand" aria-label="SISDIAL Group, home" onClick={close}><Brand /></Link>
           <ul>
             {NAV.map(n => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
           </ul>
