@@ -831,3 +831,27 @@ html.intro-skip .intro-panel.bot{animation-name:panelOutB!important}
 .zone-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px;max-width:calc(66.66% - 6px)}
 .zone-row .card-l{padding:18px 22px;border-style:dashed}
 @media (max-width:900px){.zone-row{max-width:none}}
+
+/* E-trike, Dec 20: cropped drawing (viewBox 40 96 600 420), banner fix, rear face, bigger everywhere */
+.truck{aspect-ratio:600/420}
+.truck .screen,.truck .banner,.truck .glass{left:10.333%;top:7.143%;width:26.667%;height:60.476%}
+.truck .spill{left:2%;width:46%;top:88%;height:18%}
+.truck .rear{fill:#E4DECD;transition:fill .6s}
+.truck.on .rear{fill:color-mix(in srgb,var(--glow,#99C353) 70%,#0B0D10)}
+.truck .banner{padding:0 1.6%;background:#F4EFE2;background-image:none;justify-content:flex-end;padding-bottom:3%;gap:0}
+.banner .bn-band{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,#fff,#EEF5E2);border-bottom:2cqh solid #99C353}
+.banner .bn-band{display:grid;place-items:center}.banner .bn-band svg{width:40%;height:auto}
+.truck .banner small{font-size:7.6cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);font-weight:700}
+.truck .banner strong{font-size:17cqw;line-height:.95;margin:2cqh 0 2.4cqh}
+.truck .banner p{font-size:7.4cqw;color:var(--muted)}
+.truck .banner em{display:inline-block;align-self:flex-start;margin-top:3cqh;font-style:normal;font-size:7cqw;font-weight:700;padding:1.4cqh 4cqw;border-radius:99px;background:var(--ink);color:#fff}
+.s-sale{background:linear-gradient(160deg,#E2508A,#C22E63)}
+.hero-truck{width:min(520px,84vw,calc((100cqh - max(11svh,80px) - 14px) * 1.4286));bottom:max(11svh,80px)}
+.d2n .truck{width:min(680px,84vw,calc(58svh * 1.4286))}
+.phone .scene .truck{left:22%;width:52%;bottom:9%}
+/* App previews: phones line up regardless of text length */
+.app .device{margin-top:auto;padding-top:28px}
+.apps .grid{align-items:stretch}
+.truck .rear-band{fill:#99C353;transition:opacity .6s}.truck.on .rear-band{opacity:0}
+@media (min-width:1000px){.d2n .truck{left:62%;width:min(640px,58vw,calc(58svh * 1.4286))}}
+@media (max-width:700px){.d2n .clock{bottom:calc(9% + 64vw)}}

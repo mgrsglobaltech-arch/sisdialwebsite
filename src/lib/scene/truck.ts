@@ -45,10 +45,10 @@ const HIDDEN = "0.001";
 export function truckHTML(p: string, ads: ScreenAd[], { lights = true, on = true, banner = false } = {}) {
   const all = [...ads, SOLO];
   const slides = all.map((a, n) => slideHTML(a, n === ads.length ? "DEDICATED" : `AD ${String(n + 1).padStart(2, "0")}/10`, on && n === 0 ? "1" : HIDDEN)).join("");
-  // Electric three-wheeler with a 3 ft × 5 ft display frame on the rear bed, side view facing right. viewBox 640 × 520.
+  // Electric three-wheeler with a 3 ft × 5 ft display frame on the rear bed, side view facing right. Drawn on 640 × 520, cropped to 600 × 420.
   return `<div class="truck${lights ? " lights" : ""}${on ? " on" : ""}" style="--glow:${on ? all[0].glow : "transparent"}">
   <div class="spill"></div>
-  <svg class="body" viewBox="0 0 640 520" aria-hidden="true">
+  <svg class="body" viewBox="40 96 600 420" aria-hidden="true">
     <defs>
       <linearGradient id="${p}f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B424D"/><stop offset=".12" stop-color="#252A32"/><stop offset=".88" stop-color="#15181D"/><stop offset="1" stop-color="#0B0D10"/></linearGradient>
       <linearGradient id="${p}b" x1="0" x2="1"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".5"/><stop offset=".4" stop-color="#FFF3CF" stop-opacity=".18"/><stop offset="1" stop-color="#FFF3CF" stop-opacity="0"/></linearGradient>
@@ -63,7 +63,11 @@ export function truckHTML(p: string, ads: ScreenAd[], { lights = true, on = true
     </defs>
     <ellipse cx="330" cy="504" rx="300" ry="12" fill="url(#${p}s)"/>
     <path class="beam" d="M560 312 L1260 210 L1260 440 Z" fill="url(#${p}b)"/>
-    <!-- display frame on the bed: removable banner by day, display by evening -->
+    <!-- display frame on the bed: removable banner by day, display by evening. The rear face shows the third side. -->
+    <path d="M90 116 L62 128 V384 L90 392 Z" fill="#1C2026"/>
+    <path class="rear" d="M86 126 L66 135 V378 L86 384 Z"/>
+    <path class="rear-band" d="M86 126 L66 135 V218 L86 214 Z"/>
+    <path d="M90 116 L62 128" stroke="#99C353" stroke-width="5" stroke-linecap="round"/>
     <rect x="86" y="104" width="192" height="12" rx="4" fill="#99C353"/><rect x="86" y="104" width="192" height="4" rx="2" fill="#fff" opacity=".35"/>
     <rect x="90" y="114" width="184" height="278" rx="6" fill="url(#${p}f)"/>
     <rect x="90.5" y="114.5" width="183" height="277" rx="6" fill="none" stroke="#4A525E" stroke-width="1.5"/>
@@ -101,7 +105,7 @@ export function truckHTML(p: string, ads: ScreenAd[], { lights = true, on = true
     <rect x="530" y="344" width="10" height="6" rx="2" fill="#F2A33A"/>
     ${wheel(170, 452, 50, p)}${wheel(564, 452, 50, p)}
   </svg>
-  <div class="screen">${slides}</div>${banner ? `<div class="banner"><small>Daytime · static banner</small><strong>Your banner.</strong><p>3 ft × 5 ft, 3 sides · 3 hours a day</p></div>` : ""}<div class="glass"></div></div>`;
+  <div class="screen">${slides}</div>${banner ? `<div class="banner"><i class="bn-band"><svg viewBox="0 0 100 112" aria-hidden="true"><use href="#sisdial-mark"/></svg></i><small>Static banner</small><strong>Your brand here.</strong><p>3 ft × 5 ft on 3 sides</p><em>3 hours a day</em></div>` : ""}<div class="glass"></div></div>`;
 }
 
 export function makeTruck(host: HTMLElement, ads: ScreenAd[], { lights = true, on = true, banner = false, reduce = false } = {}): TruckApi {
