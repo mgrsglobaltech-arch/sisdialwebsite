@@ -14,7 +14,7 @@ export function DayToNight({ content }: { content: Content }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const sec = ref.current!;
-    return whenNear(sec, () => withMotion(({ gsap, ScrollTrigger }) => {
+    return whenNear(sec, () => withMotion(({ gsap }) => {
     const q = (s: string) => sec.querySelector<HTMLElement>(s)!;
     const reduce = reducedMotion();
     const city = q("#d2nCity");
@@ -54,9 +54,36 @@ export function DayToNight({ content }: { content: Content }) {
       }
       bars.forEach((b, i) => (b.style.transform = `scaleX(${Math.min(1, Math.max(0, (p - i / 3) * 3))})`));
     }
-    const st = ScrollTrigger.create({ trigger: sec, start: "top top", end: "bottom bottom", scrub: true, onUpdate: s => render(s.progress) });
+    // Plays on its own like a short film (no scroll pinning): day, evening Multi-Ads, Dedicated, then fade and loop.
+    const LEN = 18, STEPS = [0, 0.5, 0.8];
+    const state = { p: 0 };
+    const fade = q(".d2n-fade");
+    const tl = gsap.timeline({ repeat: -1, paused: true })
+      .to(state, { p: 1, duration: LEN, ease: "none", onUpdate: () => render(state.p) })
+      .to(fade, { opacity: 1, duration: 0.6 }, "+=1.2")
+      .call(() => { state.p = 0; render(0); })
+      .to(fade, { opacity: 0, duration: 0.6 });
     render(0);
-    return () => { st.kill(); truck.destroy(); };
+    let wanted = !reduce; // the visitor's play/pause choice
+    const btn = q(".d2n-play");
+    const sync = (visible: boolean) => {
+      const run = wanted && visible;
+      if (run) tl.play(); else tl.pause();
+      btn.setAttribute("aria-pressed", String(!wanted));
+      btn.setAttribute("aria-label", wanted ? "Pause animation" : "Play animation");
+      sec.classList.toggle("paused", !wanted);
+      sec.classList.toggle("rolling", run);
+      truck.el.classList.toggle("parked", !run);
+    };
+    let inView = false;
+    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(inView); }, { threshold: 0.35 });
+    io.observe(sec);
+    const onBtn = () => { wanted = !wanted; sync(inView); };
+    btn.addEventListener("click", onBtn);
+    const jumps = [...sec.querySelectorAll<HTMLButtonElement>(".progress button")];
+    const onJump = (i: number) => () => { const t = STEPS[i] * LEN; tl.seek(t); state.p = STEPS[i]; render(state.p); };
+    const handlers = jumps.map((j, i) => { const h = onJump(i); j.addEventListener("click", h); return h; });
+    return () => { io.disconnect(); tl.kill(); btn.removeEventListener("click", onBtn); jumps.forEach((j, i) => j.removeEventListener("click", handlers[i])); truck.destroy(); };
     }), "200px");
   }, [content.clients]);
 
@@ -74,7 +101,13 @@ export function DayToNight({ content }: { content: Content }) {
         </div>
         <div className="clock" aria-hidden="true"><small>Vehicle time</small><span id="clock">09:00</span></div>
         <div className="truck-holder" id="d2nTruck" aria-hidden="true" />
-        <div className="progress" aria-hidden="true"><i><b /></i><i><b /></i><i><b /></i></div>
+        <div className="d2n-fade" aria-hidden="true" />
+        <div className="d2n-ctl">
+          <div className="progress">
+            {["Daytime banner", "Evening Multi-Ads", "Dedicated"].map(l => <button key={l} type="button" aria-label={`Show ${l}`}><i><b /></i></button>)}
+          </div>
+          <button type="button" className="d2n-play" aria-label="Pause animation" aria-pressed="false"><span aria-hidden="true" /></button>
+        </div>
       </div>
     </section>
   );

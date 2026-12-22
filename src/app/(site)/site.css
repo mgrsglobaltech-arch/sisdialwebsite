@@ -855,3 +855,18 @@ html.intro-skip .intro-panel.bot{animation-name:panelOutB!important}
 .truck .rear-band{fill:#99C353;transition:opacity .6s}.truck.on .rear-band{opacity:0}
 @media (min-width:1000px){.d2n .truck{left:62%;width:min(640px,58vw,calc(58svh * 1.4286))}}
 @media (max-width:700px){.d2n .clock{bottom:calc(9% + 64vw)}}
+/* How it works: plays on its own (no scroll pinning) */
+.d2n{height:auto}
+.d2n .stage{position:relative;height:100svh;min-height:620px;max-height:960px}
+.d2n-fade{position:absolute;inset:0;z-index:6;background:#0A0C0F;opacity:0;pointer-events:none}
+.d2n .progress{position:static;transform:none}
+.d2n-ctl{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:7}
+.d2n .progress button{padding:10px 0;display:block}
+.d2n .progress button:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+.d2n-play{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(20,22,26,.55);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.d2n-play span{width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
+.d2n.paused .d2n-play span{width:0;height:0;border:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.d2n .progress button i{display:block}
+.d2n.rolling .ground::before{animation:d2nLane .6s linear infinite}
+@keyframes d2nLane{to{background-position:-130px 0}}
+@media (prefers-reduced-motion:reduce){.d2n.rolling .ground::before{animation:none}}
